@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How It Works — Inside Really Fast Software</title>
+  <meta name="description" content="Technical architecture behind ReallyFastPDF and Really Fast Layout: Pure-Blood native engines, 120 Hz Metal compositing, zero-dependency PDF/CMYK pipelines, MCP automation, and the shared Craft Design System.">
+  <link rel="canonical" href="https://reallyfastsoftware.com/how-it-works/">
+  <link rel="alternate" type="text/markdown" title="LLMs Full Documentation" href="https://reallyfastsoftware.com/llms-full.txt">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "How Really Fast Software Works: Inside the Pure-Blood Engines, Prepress Pipeline & Craft Design System",
+    "url": "https://reallyfastsoftware.com/how-it-works/",
+    "author": {
+      "@type": "Organization",
+      "name": "Really Fast Software",
+      "url": "https://reallyfastsoftware.com/"
+    },
+    "about": [
+      "Pure Blood native compilation",
+      "120 Hz Metal GPU rendering",
+      "PDF/X-1a, PDF/X-4, PDF/UA prepress compliance",
+      "Model Context Protocol (MCP) publishing automation",
+      "Craft Design System WCAG AA token verification"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/" aria-label="Really Fast Software home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="m1"></span>
+          <span class="m2"></span>
+          <span class="m3"></span>
+          <span class="m4"></span>
+        </span>
+        <span>Really Fast Software</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a class="nav-link hide-sm" href="/">Overview</a>
+        <a class="nav-link hide-sm" href="#pdf-engine">PDF Engine</a>
+        <a class="nav-link hide-sm" href="#layout-engine">Layout Engine</a>
+        <a class="nav-link hide-sm" href="#design-system">Design System</a>
+        <a class="nav-link" href="/llms.txt">llms.txt</a>
+        <div class="theme-seg" role="group" aria-label="Theme">
+          <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Darkroom</button>
+          <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light Booth</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          <span>Architecture &amp; Engineering Deep-Dive</span>
+        </div>
+        <h1>How it stays fast at 120 Hz.</h1>
+        <p class="hero-lead">
+          The gritty details for engineers, prepress specialists, and AI agents: zero-dependency Pure-Blood engines, direct Metal compositing, real ICC CMYK math, deterministic multi-channel compilation, and machine-readable CLI/MCP interfaces.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-suite" href="#pdf-engine">PDF Engine</a>
+          <a class="btn btn-ghost" href="#layout-engine">Layout &amp; Prepress</a>
+          <a class="btn btn-ghost" href="#agents">Agent &amp; MCP Spec</a>
+          <a class="btn btn-ghost" href="/llms-full.txt">Read as Markdown (llms-full.txt)</a>
+        </div>
+
+        <div class="metrics" aria-label="Engineering architecture benchmarks">
+          <div class="metric-cell">
+            <div class="metric-val">120<span class="metric-unit">Hz</span></div>
+            <div class="metric-label">Direct Metal Compositing</div>
+            <div class="metric-desc">Off-thread raster pools and zero-bounce chrome keep UI and spread zoom locked to ProMotion frame budgets.</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">0</div>
+            <div class="metric-label">Electron / WebView / GC</div>
+            <div class="metric-desc">Ahead-of-time Pure-Blood binaries compiled with LTO and linked exclusively against OS system frameworks.</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">20<span class="metric-unit">pkgs</span></div>
+            <div class="metric-label">Self-Contained PDF Stack</div>
+            <div class="metric-desc">Native JPEG, JPX, JBIG2, Flate/LZW, ICC/CMYK color profiles, and TrueType/CFF/CID shaping — zero poppler/PDFium.</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-val">6<span class="metric-unit">targets</span></div>
+            <div class="metric-label">Single-Source Compiler</div>
+            <div class="metric-desc">Atomic, transactional multi-channel publishing from plain Markdown, YAML entities, and TOML style tokens.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside ReallyFastPDF -->
+    <section class="section" id="pdf-engine">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">01 / ReallyFastPDF Internals</div>
+            <h2 class="section-title">A 20-package Pure-Blood PDF engine from scratch.</h2>
+          </div>
+          <p class="section-sub">
+            No PDFium, no MuPDF, no Electron wrapper. Every decoder, color transform, text extractor, and GPU tile cache is compiled natively.
+          </p>
+        </div>
+
+        <div class="pillars">
+          <div class="pillar">
+            <div class="pillar-num">DECODERS &amp; COLOR</div>
+            <h3>Full ISO PDF imaging stack</h3>
+            <p>Implements cross-reference streams, incremental updates, JPEG, JPEG2000 (JPX), JBIG2, CCITT, transparency groups, blend modes, TrueType/CFF/CID font shaping, and ICC-aware CMYK/DeviceN rendering.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">INDEXING &amp; SEARCH</div>
+            <h3>Live multi-PDF folder search</h3>
+            <p>Background worker pools stream-parse and index entire folders of 450-page illustrated books with instant incremental hit highlighting and column-aware Smart Copy reconstruction.</p>
+          </div>
+          <div class="pillar">
+            <div class="pillar-num">SAFE MUTATION</div>
+            <h3>Atomic saves &amp; inline editing</h3>
+            <p>Interactive form filling, markup, signatures, OCR text layers, and page reordering write cleanly via staged atomic replacement so power loss never corrupts a source document.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inside Really Fast Layout -->
+    <section class="section" id="layout-engine">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">02 / Really Fast Layout Internals</div>
+            <h2 class="section-title">Deterministic typography, prepress math &amp; 6-channel export.</h2>
+          </div>
+          <p class="section-sub">
+            Plain Markdown chapters + YAML stat blocks/roll tables + <span class="mono">book.toml</span> compile through a single canonical geometry engine shared by Studio, Print Prep, CLI, and MCP.
+          </p>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>Single-Source Pipeline</h3>
+              <span class="status-tag">100% Deterministic</span>
+            </div>
+            <ul class="spec-list" style="margin-bottom: 0;">
+              <li><span class="spec-key">Source Tree</span><span>Plain UTF-8 Markdown chapters (<span class="mono">chapters/*.md</span>), YAML entities (<span class="mono">entities/*.yaml</span>), custom <span class="mono">.ttf/.otf</span> fonts, and <span class="mono">book.toml</span>.</span></li>
+              <li><span class="spec-key">Layout Solver</span><span>Multi-column flow, orphan/widow &amp; keep-with-next constraints, irregular alpha-contour art wraps, footnotes, margin notes, and interactive copyfit.</span></li>
+              <li><span class="spec-key">Live Prepress</span><span>ICC soft-proofing (SWOP2006 / FOGRA39), Out-of-Gamut alert, 300-DPI Total Ink Coverage (TAC) heat map, C·M·Y·K separation plates, and dynamic spine/cover wrap calculation.</span></li>
+              <li><span class="spec-key">Transactional</span><span>WAL-backed atomic book edits (<span class="mono">⌘Z</span> undo across files) and ownership-verified staged release publication.</span></li>
+            </ul>
+          </div>
+
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>6 Synchronized Export Channels</h3>
+              <span class="status-tag">Verified Prepress</span>
+            </div>
+            <ul class="spec-list" style="margin-bottom: 0;">
+              <li><span class="spec-key">press_dtrpg</span><span>PDF/X-1a:2001, SWOP2006 Coated v2, 240% TAC limit, 0.125" bleed, separate spine-accurate cover wrap PDF.</span></li>
+              <li><span class="spec-key">press_offset</span><span>PDF/X-4 with live transparency preservation, CMYK ICC OutputIntent, and full bleed marks.</span></li>
+              <li><span class="spec-key">screen_bolt</span><span>Tagged PDF/UA-1 with logical reading order, clickable cross-references, bookmarks, and sRGB color.</span></li>
+              <li><span class="spec-key">home_bw</span><span>High-contrast black-and-white grayscale optimization with printer-friendly ink density.</span></li>
+              <li><span class="spec-key">epub</span><span>Reflowable EPUB 3.3 with semantic page-list navigation, resolved footnotes, and embedded fonts.</span></li>
+              <li><span class="spec-key">vtt_foundry</span><span>Structured Foundry VTT compendium packs generated directly from typed YAML stat blocks &amp; roll tables.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agent & Automation Interface -->
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">03 / Built for Humans &amp; Coding Agents</div>
+            <h2 class="section-title">CLI, warm host daemon, MCP server &amp; machine-readable docs.</h2>
+          </div>
+          <p class="section-sub">
+            Every action you can take visually in Really Fast Layout Studio is also exposed deterministically over JSON CLI commands and Model Context Protocol (MCP) tools.
+          </p>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>CLI &amp; Headless Automation</h3>
+              <span class="status-tag">JSON-First</span>
+            </div>
+            <pre class="code-block"><span class="code-comment"># Install macOS Beta (App + rfl CLI)</span>
+curl -fsSL https://seconds-0.github.io/reallyfastlayout-releases/install.sh | sh
+
+<span class="code-comment"># Initialize, preflight, render, and export all 6 channels</span>
+rfl init my-book --template 6x9
+rfl defects my-book --target press_dtrpg
+rfl export my-book --targets all --out dist/
+
+<span class="code-comment"># Start the stdio MCP server for AI agents</span>
+rfl mcp</pre>
+          </div>
+
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>Machine-Readable Endpoints</h3>
+              <span class="status-tag">Agent Optimized</span>
+            </div>
+            <ul class="spec-list" style="margin-bottom: 0;">
+              <li><span class="spec-key">/llms.txt</span><span>Concise <a class="inline-link" href="/llms.txt">llmstxt.org index</a> of products, install commands, release metadata, and technical specs.</span></li>
+              <li><span class="spec-key">/llms-full.txt</span><span>Single-fetch <a class="inline-link" href="/llms-full.txt">complete Markdown dossier</a> with zero HTML boilerplate.</span></li>
+              <li><span class="spec-key">latest.json</span><span>Signed macOS beta metadata &amp; SHA-256 checksums at <a class="inline-link" href="https://seconds-0.github.io/reallyfastlayout-releases/latest.json" rel="noopener">reallyfastlayout-releases/latest.json</a>.</span></li>
+              <li><span class="spec-key">Zero Telemetry</span><span>Strictly zero idle network traffic; opt-in private feedback relay strips all filenames and book text.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shared Craft Design System -->
+    <section class="section" id="design-system">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">04 / Shared Craft Design System · v1.0.0</div>
+            <h2 class="section-title">One token source. Native Blood apps &amp; Web in lockstep.</h2>
+          </div>
+          <p class="section-sub">
+            Both native desktop apps and this website compile from one <span class="mono">tokens.json</span> source into Pure-Blood <span class="mono">rf_design</span> and <span class="mono">tokens.css</span> with CI contrast proofs.
+          </p>
+        </div>
+
+        <div class="ds-grid">
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>Monotonic Surface Ladder &amp; Accents</h3>
+              <div class="seg-group" role="group" aria-label="Preview all 4 Craft modes">
+                <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+                <button class="seg-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+                <button class="seg-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+                <button class="seg-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+              </div>
+            </div>
+
+            <div class="ladder" aria-label="Surface elevation ladder">
+              <div class="swatch-tile">
+                <div class="swatch-color" style="background: var(--rf-stage)"></div>
+                <div class="swatch-meta">
+                  <div class="swatch-name">stage</div>
+                  <div class="swatch-hex" data-token-hex="--rf-stage">#0e0e10</div>
+                </div>
+              </div>
+              <div class="swatch-tile">
+                <div class="swatch-color" style="background: var(--rf-sidebar)"></div>
+                <div class="swatch-meta">
+                  <div class="swatch-name">sidebar</div>
+                  <div class="swatch-hex" data-token-hex="--rf-sidebar">#161618</div>
+                </div>
+              </div>
+              <div class="swatch-tile">
+                <div class="swatch-color" style="background: var(--rf-chrome)"></div>
+                <div class="swatch-meta">
+                  <div class="swatch-name">chrome</div>
+                  <div class="swatch-hex" data-token-hex="--rf-chrome">#1c1c1f</div>
+                </div>
+              </div>
+              <div class="swatch-tile">
+                <div class="swatch-color" style="background: var(--rf-control)"></div>
+                <div class="swatch-meta">
+                  <div class="swatch-name">control</div>
+                  <div class="swatch-hex" data-token-hex="--rf-control">#28282d</div>
+                </div>
+              </div>
+              <div class="swatch-tile">
+                <div class="swatch-color" style="background: var(--rf-sel-bg)"></div>
+                <div class="swatch-meta">
+                  <div class="swatch-name">sel_bg</div>
+                  <div class="swatch-hex" data-token-hex="--rf-sel-bg">#30323a</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="accent-row">
+              <div class="accent-box">
+                <div class="accent-bar pdf"></div>
+                <div class="accent-title">Signal Orange</div>
+                <div class="accent-sub">ReallyFastPDF · CTA &amp; match</div>
+              </div>
+              <div class="accent-box">
+                <div class="accent-bar layout"></div>
+                <div class="accent-title">Studio Cobalt</div>
+                <div class="accent-sub">Really Fast Layout · focus &amp; CTA</div>
+              </div>
+              <div class="accent-box">
+                <div class="accent-bar neutral"></div>
+                <div class="accent-title">Suite Neutral</div>
+                <div class="accent-sub">Monochrome chrome &amp; selection</div>
+              </div>
+            </div>
+
+            <div class="semantic-row" aria-label="WCAG AA verified semantic status tokens">
+              <span class="sem-pill ok">● OK · Ready (≥4.5:1)</span>
+              <span class="sem-pill warn">● WARN · Preflight</span>
+              <span class="sem-pill err">● ERR · Blocked</span>
+              <span class="sem-pill info">● INFO · Note</span>
+            </div>
+          </div>
+
+          <div class="ds-card">
+            <div class="ds-card-head">
+              <h3>Single Source of Truth</h3>
+              <span class="status-tag">WCAG AA Proven</span>
+            </div>
+            <pre class="code-block"><span class="code-comment">// Pure-Blood native apps (`rf_design`)</span>
+let rfl = rf_design.DesignTokens.of(.Dark, .Cobalt)
+let rfp = rf_design.DesignTokens.of(.Dark, .SignalOrange)
+
+<span class="code-comment">/* Web surfaces (`tokens.css`) */</span>
+background: var(--rf-stage);
+border: 1px solid var(--rf-hairline);
+color: var(--rf-ink);</pre>
+            <p class="ds-note">
+              Every surface, ink, neutral selection pill, and semantic state is verified automatically by <span class="mono">rf_design</span> contrast proofs across all 4 modes × 3 brand accents, and <span class="mono">scripts/generate.py --check</span> blocks drift between Blood and CSS.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">Really Fast Software · Technical Architecture</div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="https://reallyfastpdf.com/" rel="noopener">ReallyFastPDF</a>
+        <a href="https://seconds-0.github.io/reallyfastlayout-releases/" rel="noopener">Really Fast Layout</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const params = new URLSearchParams(window.location.search);
+      const qTheme = params.get("theme");
+      const valid = ["dark", "light", "sepia", "night"];
+      const saved = localStorage.getItem("rfs-theme");
+      const initial = valid.includes(qTheme) ? qTheme : (valid.includes(saved) ? saved : "dark");
+
+      function updateHexReadouts() {
+        const cs = getComputedStyle(root);
+        document.querySelectorAll("[data-token-hex]").forEach((el) => {
+          const val = cs.getPropertyValue(el.getAttribute("data-token-hex")).trim();
+          if (val) el.textContent = val;
+        });
+      }
+
+      function applyTheme(mode) {
+        root.setAttribute("data-theme", mode);
+        try { localStorage.setItem("rfs-theme", mode); } catch (_) {}
+        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-set-theme") === mode ? "true" : "false");
+        });
+        updateHexReadouts();
+      }
+
+      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
+        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
+      });
+
+      applyTheme(initial);
+    })();
+  </script>
+</body>
+</html>

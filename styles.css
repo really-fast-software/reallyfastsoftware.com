@@ -752,6 +752,38 @@ a {
   color: var(--rf-ink2);
 }
 
+/* ── Final Conversion Banner & Inline Links ───────────────────────────────── */
+.cta-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: 28px 32px;
+  background: var(--rf-sidebar);
+  border: 1px solid var(--rf-hairline);
+  border-radius: var(--rf-radius-modal);
+}
+
+.cta-copy {
+  margin: 10px 0 0;
+  max-width: 560px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--rf-ink2);
+}
+
+.inline-link {
+  color: var(--rf-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--rf-strong);
+}
+
+.inline-link:hover {
+  text-decoration-color: var(--rf-ink);
+}
+
 /* ── Footer ───────────────────────────────────────────────────────────────── */
 .footer {
   border-top: 1px solid var(--rf-hairline);

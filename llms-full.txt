@@ -1,0 +1,79 @@
+# Really Fast Software — Complete Product & Technical Reference
+
+Canonical URL: https://reallyfastsoftware.com/
+Technical Deep-Dive: https://reallyfastsoftware.com/how-it-works/
+Concise Index: https://reallyfastsoftware.com/llms.txt
+
+## Summary
+
+Really Fast Software builds local-first, native 120 Hz document and publishing tools with zero Electron, zero accounts, zero forced cloud sync, and zero subscriptions.
+
+The flagship suite consists of two applications:
+1. **ReallyFastPDF** — Instant PDF viewer & editor for massive, image-heavy books and reference libraries.
+2. **Really Fast Layout** — Direct-manipulation WYSIWYG book & TTRPG layout studio backed by plain Markdown + structured YAML/TOML, with live prepress proofing, CLI, and MCP automation.
+
+---
+
+## Product 1: ReallyFastPDF
+
+- **Website & Downloads:** https://reallyfastpdf.com/
+- **Releases:** https://github.com/seconds-0/reallyfastpdf-releases
+- **Platforms:** macOS, Windows, iOS, Android, Chrome
+- **Status:** Shipping
+
+### Key Capabilities
+- Opens 450+ page illustrated PDFs instantaneously with 120 Hz GPU tile rendering.
+- **Multi-PDF Folder Search:** Live full-text search across entire folders of dozens of massive books with instant hit highlighting.
+- **Smart Copy:** Extracts clean paragraphs and tables from multi-column layouts without broken line breaks.
+- **Inline Editing & Safe Saves:** Fill forms, annotate, sign, reorder pages, extract OCR text layers, and write atomically so source files are never corrupted.
+
+### Internals
+- Self-contained 20-package Pure-Blood PDF stack (zero PDFium, zero MuPDF, zero poppler).
+- Native decoders for JPEG, JPEG2000 (JPX), JBIG2, CCITT, Flate/LZW, ICC/CMYK color management, transparency groups, blend modes, and TrueType/CFF/CID fonts.
+
+---
+
+## Product 2: Really Fast Layout
+
+- **Download Page:** https://seconds-0.github.io/reallyfastlayout-releases/
+- **Release Metadata JSON:** https://seconds-0.github.io/reallyfastlayout-releases/latest.json
+- **Latest macOS Beta:** `v1.0.0-beta.3` (Build 3, Apple Silicon M1–M4, macOS 15 Sequoia+)
+- **DMG Download:** https://github.com/seconds-0/reallyfastlayout-releases/releases/download/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg
+- **One-Line Terminal Install (macOS arm64):**
+  ```sh
+  curl -fsSL https://seconds-0.github.io/reallyfastlayout-releases/install.sh | sh
+  ```
+- **Homebrew Cask (installs Studio App + `rfl` CLI):**
+  ```sh
+  brew install --cask seconds-0/reallyfastlayout-releases/reallyfastlayout
+  ```
+
+### Key Capabilities
+- **Direct WYSIWYG Canvas Editing:** Hover highlight + I-beam cursor, double-click any heading, paragraph, table cell, stat-block field, or cover slot to edit inline with floating formatting controls (Bold `Cmd+B`, Italic `Cmd+I`, Code, H1–H3, Break, Callout, Bullet), live 120 Hz reflow, and full multi-file `Cmd+Z` undo.
+- **Direct Art & Layout Manipulation:** 8-handle Cyan art resize & drag with live unit readout, text wrap modes (Box, Alpha Contour, None), draggable margin guides, red `+` overset ports, and right-click context menus across all surfaces.
+- **Custom Typefaces:** In-UI Typeface Picker and multi-file `.ttf`/`.otf` font upload for Body, Heading, and Code slots.
+- **Live Prepress Proofing:** Real ICC CMYK soft-proofing (SWOP2006 / FOGRA39), Out-of-Gamut alert, 300-DPI Total Ink Coverage (TAC) heat map, C·M·Y·K separation plates, and automatic Ultrawide & Dual-Monitor proofing.
+- **Dynamic Paperback Cover Wrap:** Single-source Back · Spine · Front cover wrap automatically sized to exact interior page count and paper stock, with direct slot editing and spine-text eligibility rules.
+- **Native macOS Craft:** Full native menu bar (`ReallyFastLayout`, `File`, `Edit`, `View`, `Window`), live in-app `Check for Updates…`, `Settings… (Cmd+,)` with Contextual Inspector / Classic Tabs / Quick Tool Rail / Print Units (`in`/`mm`/`pt`), silky 120 Hz fullscreen reveal, and a `Books` switcher popover.
+
+### 6 Synchronized Export Channels (from one plain-text source folder)
+1. `press_dtrpg` — DriveThruRPG PDF/X-1a:2001 (SWOP2006 Coated v2, 240% TAC limit, 0.125" bleed, separate cover wrap PDF)
+2. `press_offset` — Offset PDF/X-4 (live transparency preservation, CMYK ICC OutputIntent)
+3. `screen_bolt` — Tagged Screen PDF/UA-1 (logical reading order, bookmarks, internal hyperlinks, sRGB)
+4. `home_bw` — Home Print B&W (printer-friendly high-contrast grayscale)
+5. `epub` — Reflowable EPUB 3.3 (semantic page-list navigation, linked footnotes, embedded fonts)
+6. `vtt_foundry` — Foundry VTT compendium packages generated from typed YAML stat blocks & roll tables
+
+### CLI & MCP Automation (For AI Agents)
+Every Studio operation has a deterministic CLI and Model Context Protocol (MCP) equivalent:
+- `rfl init <dir> --template 6x9|8.5x11|5.5x8.5` — Scaffold a new book project
+- `rfl defects <dir> --target press_dtrpg` — Run preflight & ink-coverage verification
+- `rfl export <dir> --targets all --out dist/` — Atomically publish all 6 channels
+- `rfl mcp` — Start the stdio MCP server for direct agent-driven editing, rendering, preflighting, and publishing
+
+---
+
+## Shared Craft Design System
+
+- Single `tokens.json` compiles into Pure-Blood `rf_design` and web `tokens.css` with automated WCAG AA contrast proofs across 4 modes (`Darkroom`, `Light Booth`, `Sepia`, `Night`) and monotonic surface elevation (`stage < sidebar < chrome < control`).
+- Strictly zero idle network traffic; opt-in in-app feedback relay strips all filenames, paths, and document text.

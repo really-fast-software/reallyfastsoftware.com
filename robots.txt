@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reallyfastsoftware.com/sitemap.xml
+# AI Agent Documentation: https://reallyfastsoftware.com/llms.txt
+# Full Markdown Reference: https://reallyfastsoftware.com/llms-full.txt

@@ -1,0 +1,20 @@
+# Really Fast Software
+
+> Instant, local-first PDF and book publishing apps built natively for 120 Hz performance — zero Electron, zero accounts, zero subscriptions.
+
+## Core Pages
+
+- [Home (Consumer Overview)](https://reallyfastsoftware.com/): Product overview, benefits, and download links for ReallyFastPDF and Really Fast Layout.
+- [How It Works (Technical Architecture)](https://reallyfastsoftware.com/how-it-works/): Gritty internals — Pure-Blood native compilation, 120 Hz Metal compositing, 20-package PDF stack, ICC CMYK prepress pipeline, 6-channel book compiler, CLI/MCP automation, and shared Craft Design System.
+- [Complete Documentation (Markdown)](https://reallyfastsoftware.com/llms-full.txt): Single-fetch full technical & product reference for AI agents.
+
+## Products
+
+- [ReallyFastPDF](https://reallyfastpdf.com/): Instant PDF viewer & editor for massive illustrated books (macOS, Windows, iOS, Android, Chrome) — live multi-PDF folder search, Smart Copy, forms, markup, signatures, OCR, and atomic saves.
+- [Really Fast Layout (macOS Beta v1.0.0-beta.3)](https://seconds-0.github.io/reallyfastlayout-releases/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
+
+## Machine-Readable Feeds
+
+- [Really Fast Layout Beta Metadata JSON](https://seconds-0.github.io/reallyfastlayout-releases/latest.json): Current version, integer build number, DMG/ZIP URLs, and SHA-256 checksums.
+- [Really Fast Layout Releases](https://github.com/seconds-0/reallyfastlayout-releases): GitHub release archive & Homebrew cask.
+- [ReallyFastPDF Releases](https://github.com/seconds-0/reallyfastpdf-releases): GitHub release archive.
