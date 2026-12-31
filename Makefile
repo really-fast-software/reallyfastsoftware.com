@@ -10,9 +10,10 @@ check:
 	@echo "ok: tokens.css matches reallyfast-design/web/tokens.css byte-for-byte"
 
 stage:
-	rm -rf public && mkdir -p public/how-it-works
+	rm -rf public && mkdir -p public/how-it-works public/layout
 	cp index.html styles.css tokens.css llms.txt llms-full.txt robots.txt sitemap.xml _headers public/
 	cp how-it-works/index.html public/how-it-works/
+	cp layout/index.html layout/latest.json layout/install.sh public/layout/
 	cp -R assets public/assets
 
 serve:

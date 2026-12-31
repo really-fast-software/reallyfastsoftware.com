@@ -1,0 +1,24 @@
+{
+  "app": "ReallyFastLayout",
+  "version": "1.0.0-beta.3",
+  "build": 3,
+  "tag": "v1.0.0-beta.3",
+  "arch": "arm64",
+  "min_macos": "15.0",
+  "signed": true,
+  "notarized": false,
+  "published_at": "2026-12-30T16:05:00-08:00",
+  "notes": "Really Fast Layout v1.0.0-beta.3 (macOS Apple Silicon Beta) — Full direct-manipulation WYSIWYG editing (inline formatting bar, 8-handle Cyan art drag & resize, draggable margin guides, red + overset ports, direct Cover Wrap slot editing, and right-click context menus everywhere), Selection-Driven Contextual Inspector + Settings (Cmd+,), native macOS menu bar with Check for Updates…, Save State (Cmd+S), and Open Recent, silky 120 Hz fullscreen traffic-light reveal, and a clean Books switcher popover.",
+  "dmg": {
+    "name": "ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg",
+    "url": "https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg",
+    "size": 41441381,
+    "sha256": "c13bc0aa3f9c56a53e54ff761e85c59e42ed55013d42759cc0af44d4bbd311ec"
+  },
+  "zip": {
+    "name": "ReallyFastLayout-1.0.0-beta.3-mac-arm64.zip",
+    "url": "https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.zip",
+    "size": 40387011,
+    "sha256": "a852cf4fe1c738131b18e434ab99ff99fef89530e054f9f7f93dd4b02cce5135"
+  }
+}

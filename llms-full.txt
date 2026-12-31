@@ -36,17 +36,13 @@ The flagship suite consists of two applications:
 
 ## Product 2: Really Fast Layout
 
-- **Download Page:** https://seconds-0.github.io/reallyfastlayout-releases/
-- **Release Metadata JSON:** https://seconds-0.github.io/reallyfastlayout-releases/latest.json
+- **Download Page:** https://reallyfastsoftware.com/layout/
+- **Release Metadata JSON:** https://reallyfastsoftware.com/layout/latest.json
 - **Latest macOS Beta:** `v1.0.0-beta.3` (Build 3, Apple Silicon M1–M4, macOS 15 Sequoia+)
-- **DMG Download:** https://github.com/seconds-0/reallyfastlayout-releases/releases/download/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg
+- **DMG Download:** https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg
 - **One-Line Terminal Install (macOS arm64):**
   ```sh
-  curl -fsSL https://seconds-0.github.io/reallyfastlayout-releases/install.sh | sh
-  ```
-- **Homebrew Cask (installs Studio App + `rfl` CLI):**
-  ```sh
-  brew install --cask seconds-0/reallyfastlayout-releases/reallyfastlayout
+  curl -fsSL https://reallyfastsoftware.com/layout/install.sh | sh
   ```
 
 ### Key Capabilities

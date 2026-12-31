@@ -11,11 +11,10 @@
 ## Products
 
 - [ReallyFastPDF](https://reallyfastpdf.com/): Instant PDF viewer & editor for massive illustrated books (macOS, Windows, iOS, Android, Chrome) — live multi-PDF folder search, Smart Copy, forms, markup, signatures, OCR, and atomic saves.
-- [Really Fast Layout (macOS Beta v1.0.0-beta.3)](https://seconds-0.github.io/reallyfastlayout-releases/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
+- [Really Fast Layout (macOS Beta v1.0.0-beta.3)](https://reallyfastsoftware.com/layout/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
 
 ## Machine-Readable Feeds
 
-- [Really Fast Layout Beta Metadata JSON](https://seconds-0.github.io/reallyfastlayout-releases/latest.json): Current version, integer build number, DMG/ZIP URLs, and SHA-256 checksums.
+- [Really Fast Layout Beta Metadata JSON](https://reallyfastsoftware.com/layout/latest.json): Current version, integer build number, R2 DMG/ZIP URLs, and SHA-256 checksums.
 - [Really Fast Software on GitHub](https://github.com/really-fast-software): Official GitHub organization.
-- [Really Fast Layout Releases](https://github.com/seconds-0/reallyfastlayout-releases): GitHub release archive & Homebrew cask.
 - [ReallyFastPDF Releases](https://github.com/seconds-0/reallyfastpdf-releases): GitHub release archive.
