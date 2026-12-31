@@ -16,5 +16,6 @@
 ## Machine-Readable Feeds
 
 - [Really Fast Layout Beta Metadata JSON](https://seconds-0.github.io/reallyfastlayout-releases/latest.json): Current version, integer build number, DMG/ZIP URLs, and SHA-256 checksums.
+- [Really Fast Software on GitHub](https://github.com/really-fast-software): Official GitHub organization.
 - [Really Fast Layout Releases](https://github.com/seconds-0/reallyfastlayout-releases): GitHub release archive & Homebrew cask.
 - [ReallyFastPDF Releases](https://github.com/seconds-0/reallyfastpdf-releases): GitHub release archive.

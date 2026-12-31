@@ -1,6 +1,7 @@
 # Really Fast Software — Complete Product & Technical Reference
 
 Canonical URL: https://reallyfastsoftware.com/
+GitHub Organization: https://github.com/really-fast-software
 Technical Deep-Dive: https://reallyfastsoftware.com/how-it-works/
 Concise Index: https://reallyfastsoftware.com/llms.txt
 
