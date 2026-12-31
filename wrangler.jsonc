@@ -1,0 +1,11 @@
+{
+  "name": "reallyfastsoftware",
+  "compatibility_date": "2026-12-30",
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "reallyfastsoftware.com", "custom_domain": true },
+    { "pattern": "www.reallyfastsoftware.com", "custom_domain": true }
+  ]
+}

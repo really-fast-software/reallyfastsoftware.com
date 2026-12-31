@@ -1,4 +1,4 @@
-.PHONY: sync-tokens check serve
+.PHONY: sync-tokens check stage serve deploy
 
 DESIGN_TOKENS := ../reallyfast-design/web/tokens.css
 
@@ -9,5 +9,13 @@ check:
 	diff -u $(DESIGN_TOKENS) tokens.css
 	@echo "ok: tokens.css matches reallyfast-design/web/tokens.css byte-for-byte"
 
+stage:
+	rm -rf public && mkdir -p public
+	cp index.html styles.css tokens.css public/
+	cp -R assets public/assets
+
 serve:
 	python3 -m http.server 8788
+
+deploy: check stage
+	wrangler deploy
