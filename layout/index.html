@@ -3,8 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var v = ["dark", "light", "sepia", "night"];
+      var q = new URLSearchParams(location.search).get("theme");
+      var s = null;
+      try { s = localStorage.getItem("rfs-theme"); } catch (_) {}
+      var t = v.indexOf(q) !== -1 ? q : (v.indexOf(s) !== -1 ? s : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <title>Really Fast Layout — macOS Beta Download</title>
   <meta name="description" content="Download Really Fast Layout for macOS (Apple Silicon): direct-manipulation WYSIWYG book &amp; TTRPG layout studio with live CMYK soft-proofing, dynamic cover wraps, and 6-channel export.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="canonical" href="https://reallyfastsoftware.com/layout/">
   <link rel="alternate" type="text/markdown" title="LLMs Summary" href="https://reallyfastsoftware.com/llms.txt">
   <meta property="og:type" content="website">
@@ -14,6 +25,7 @@
   <meta property="og:image" content="https://reallyfastsoftware.com/assets/rfl-studio-dark.png">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -27,392 +39,271 @@
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
   }
   </script>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      background: var(--rf-stage);
-      color: var(--rf-ink);
-      font-family: var(--rf-font-sans);
-      -webkit-font-smoothing: antialiased;
-      min-height: 100vh;
-    }
-    a { color: inherit; }
-    .mono { font-family: var(--rf-font-mono); font-variant-numeric: tabular-nums; }
-    .page { width: 100%; max-width: 1120px; margin: 0 auto; padding: 28px 24px 72px; }
-
-    .top-util {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      margin-bottom: 32px; padding-bottom: 16px; border-bottom: 1px solid var(--rf-hairline);
-    }
-    .suite-crumb {
-      display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13.5px; font-weight: 600; color: var(--rf-ink2); text-decoration: none;
-    }
-    .suite-crumb:hover { color: var(--rf-ink); }
-    .cmyk-bar { display: inline-flex; gap: 2px; align-items: center; }
-    .cmyk-bar i { display: block; width: 12px; height: 4px; border-radius: 1px; }
-    .cmyk-c { background: #00aeef; }
-    .cmyk-m { background: #ec008c; }
-    .cmyk-y { background: #ffd400; }
-    .cmyk-k { background: var(--rf-ink); }
-    .top-right { display: inline-flex; align-items: center; gap: 10px; }
-    .top-link {
-      font-size: 13px; font-weight: 500; color: var(--rf-ink2); text-decoration: none;
-      padding: 5px 9px; border-radius: 6px;
-    }
-    .top-link:hover { color: var(--rf-ink); background: var(--rf-chip-bg); }
-    .theme-seg {
-      display: inline-flex; gap: 2px; padding: 2px;
-      background: var(--rf-input); border: 1px solid var(--rf-hairline); border-radius: 8px;
-    }
-    .theme-btn {
-      appearance: none; border: 1px solid transparent; background: transparent; color: var(--rf-ink2);
-      font-family: var(--rf-font-sans); font-size: 12px; font-weight: 500;
-      padding: 4px 10px; border-radius: 6px; cursor: pointer;
-    }
-    .theme-btn[aria-pressed="true"] {
-      background: var(--rf-sel-bg); border-color: var(--rf-sel-border); color: var(--rf-ink);
-    }
-
-    .hero { text-align: center; margin-bottom: 32px; }
-    .beta-pill {
-      display: inline-flex; align-items: center; gap: 7px;
-      padding: 4px 10px; border-radius: 6px; margin-bottom: 14px;
-      background: var(--rf-sidebar); border: 1px solid var(--rf-hairline);
-      font: 600 11px/1 var(--rf-font-mono); letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--rf-layout-accent-ink);
-    }
-    .hero h1 {
-      font-size: clamp(36px, 5.5vw, 54px); font-weight: 800; letter-spacing: -0.04em;
-      line-height: 1.03; margin: 0 0 12px;
-    }
-    .hero-sub {
-      font-size: clamp(18px, 2.4vw, 23px); font-weight: 600; letter-spacing: -0.02em;
-      line-height: 1.3; color: var(--rf-ink); margin: 0 auto 10px; max-width: 680px;
-    }
-    .tagline {
-      color: var(--rf-ink2); font-size: 15px; line-height: 1.55;
-      margin: 0 auto 14px; max-width: 620px;
-    }
-    .ver-meta {
-      color: var(--rf-ink3); font: 500 11.5px/1.4 var(--rf-font-mono);
-      letter-spacing: 0.05em; text-transform: uppercase;
-    }
-
-    .layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.45fr) minmax(320px, 390px);
-      gap: 32px;
-      align-items: start;
-    }
-    .main-col { min-width: 0; }
-    .dl-rail { position: sticky; top: 24px; min-width: 0; }
-
-    .shot-card {
-      background: var(--rf-sidebar); border: 1px solid var(--rf-hairline);
-      border-radius: 14px; overflow: hidden; margin-bottom: 24px;
-    }
-    .shot-card img { display: block; width: 100%; height: auto; }
-    .shot-foot {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 12px 16px; background: var(--rf-chrome); border-top: 1px solid var(--rf-hairline);
-    }
-    .seg-group {
-      display: inline-flex; flex-wrap: wrap; gap: 3px; padding: 3px;
-      background: var(--rf-input); border: 1px solid var(--rf-hairline); border-radius: 8px;
-    }
-    .seg-btn {
-      appearance: none; border: 1px solid transparent; background: transparent; color: var(--rf-ink2);
-      font-family: var(--rf-font-sans); font-size: 12px; font-weight: 500;
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
-    }
-    .seg-btn[aria-selected="true"] {
-      background: var(--rf-sel-bg); border-color: var(--rf-sel-border); color: var(--rf-ink);
-    }
-    .shot-cap { font: 500 11.5px/1.3 var(--rf-font-mono); color: var(--rf-ink3); }
-
-    .feat-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 24px;
-    }
-    .feat {
-      background: var(--rf-sidebar); border: 1px solid var(--rf-hairline);
-      border-radius: 12px; padding: 16px 18px;
-    }
-    .feat-k {
-      font: 600 11px/1 var(--rf-font-mono); letter-spacing: 0.07em; text-transform: uppercase;
-      color: var(--rf-layout-accent-ink); margin-bottom: 7px;
-    }
-    .feat h3 { margin: 0 0 6px; font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
-    .feat p { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--rf-ink2); }
-
-    .fb-note {
-      background: var(--rf-sidebar); border: 1px solid var(--rf-hairline);
-      border-radius: 12px; padding: 16px 18px; font-size: 13.5px; line-height: 1.55; color: var(--rf-ink2);
-    }
-    .fb-note strong { color: var(--rf-ink); }
-
-    .rail-head {
-      display: flex; align-items: baseline; justify-content: space-between; margin: 0 2px 12px;
-    }
-    .section-eyebrow {
-      font: 600 11px/1 var(--rf-font-mono); color: var(--rf-layout-accent-ink);
-      letter-spacing: 0.1em; text-transform: uppercase;
-    }
-    .rail-ver { font: 500 11px/1 var(--rf-font-mono); color: var(--rf-ink3); }
-    .dl-card {
-      background: var(--rf-sidebar); border: 1px solid var(--rf-hairline);
-      border-radius: 14px; padding: 18px; margin-bottom: 12px;
-    }
-    .dl-card-primary { border-color: var(--rf-layout-accent-border); }
-    .dl-head {
-      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-      gap: 4px 10px; margin-bottom: 12px;
-    }
-    .plat { font-size: 16px; font-weight: 700; letter-spacing: -0.015em; }
-    .meta { color: var(--rf-ink3); font: 400 11.5px/1.3 var(--rf-font-mono); }
-    .btn {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px;
-      width: 100%; padding: 13px 14px; border-radius: 9px; text-align: center;
-      text-decoration: none; font-weight: 650; font-size: 14.5px;
-      transition: background 120ms ease-out, border-color 120ms ease-out;
-    }
-    .btn-primary { background: var(--rf-layout-accent-fill); color: var(--rf-layout-on-accent); }
-    .btn-primary:hover { background: var(--rf-layout-accent-hover); }
-    .btn-sub { font: 500 12px/1 var(--rf-font-mono); opacity: 0.9; }
-
-    .notice-box {
-      margin-top: 12px; padding: 11px 12px; border-radius: 8px;
-      background: var(--rf-chrome); border: 1px solid var(--rf-hairline);
-      font-size: 12.5px; line-height: 1.5; color: var(--rf-ink2);
-    }
-    .notice-box strong { color: var(--rf-ink); }
-    .notice-box .ok-tag { color: var(--rf-ok); font: 600 11px/1 var(--rf-font-mono); text-transform: uppercase; letter-spacing: 0.05em; }
-
-    .cmd-block { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rf-hairline); }
-    .cmd-label {
-      font: 600 11px/1.2 var(--rf-font-mono); color: var(--rf-ink2);
-      letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 6px;
-    }
-    .cmd-row { display: flex; gap: 6px; align-items: center; }
-    .cmd-row code {
-      flex: 1; min-width: 0; padding: 8px 9px; overflow-x: auto; white-space: nowrap;
-      font: 500 11.5px/1.3 var(--rf-font-mono);
-      background: var(--rf-input); color: var(--rf-ink);
-      border: 1px solid var(--rf-hairline); border-radius: 7px; display: block;
-    }
-    .copy-btn {
-      background: var(--rf-control); color: var(--rf-ink); border: 1px solid var(--rf-strong);
-      border-radius: 7px; padding: 7px 11px; font-size: 12px; font-weight: 500; cursor: pointer;
-      flex-shrink: 0;
-    }
-    .copy-btn:hover { background: var(--rf-sel-hover); }
-    .hint-foot { margin-top: 6px; font-size: 12px; line-height: 1.45; color: var(--rf-ink3); }
-    .sha-line {
-      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--rf-hairline);
-      font: 400 11px/1.45 var(--rf-font-mono); color: var(--rf-ink3); word-break: break-all;
-    }
-    .sha-line a { color: var(--rf-ink2); text-decoration: underline; text-underline-offset: 2px; }
-
-    footer {
-      margin-top: 44px; padding-top: 20px; border-top: 1px solid var(--rf-hairline);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
-      font: 400 12px/1.4 var(--rf-font-mono); color: var(--rf-ink3);
-    }
-    footer a { text-decoration: none; color: var(--rf-ink2); }
-    footer a:hover { color: var(--rf-ink); }
-
-    @media (max-width: 900px) {
-      .layout { grid-template-columns: minmax(0, 1fr); }
-      .dl-rail { position: static; order: -1; }
-    }
-    @media (max-width: 600px) {
-      .page { padding: 20px 16px 48px; }
-      .feat-grid { grid-template-columns: minmax(0, 1fr); }
-    }
-  </style>
 </head>
 <body>
-  <div class="page">
-    <div class="top-util">
-      <a class="suite-crumb" href="/">
-        <span class="cmyk-bar" aria-hidden="true"><i class="cmyk-c"></i><i class="cmyk-m"></i><i class="cmyk-y"></i><i class="cmyk-k"></i></span>
-        <span>← Really Fast Software</span>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/" aria-label="Really Fast Software home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="m1"></span><span class="m2"></span>
+          <span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>Really Fast Software</span>
       </a>
-      <div class="top-right">
-        <a class="top-link" href="/how-it-works/#layout-engine">How It Works</a>
-        <div class="theme-seg" role="group" aria-label="Theme">
+
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Suite</a>
+        <a class="nav-link" href="https://reallyfastpdf.com/" rel="noopener">PDF</a>
+        <a class="nav-link" href="/layout/" aria-current="page">Layout Beta</a>
+        <a class="nav-link" href="/how-it-works/#layout-engine">How It Works</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="theme-seg" role="group" aria-label="Viewing booth mode">
           <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
           <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+          <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
         </div>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
       </div>
     </div>
+  </header>
 
-    <header class="hero">
-      <div class="beta-pill">macOS Apple Silicon Beta · v1.0.0-beta.3</div>
-      <h1>Really Fast Layout</h1>
-      <p class="hero-sub">Turn a manuscript into a press-ready book in minutes.</p>
-      <p class="tagline">Double-click any text or cover slot to edit right on the page, drag art frames and margin guides directly, catch print issues before ordering a proof, and export six synchronized editions in one click.</p>
-      <div class="ver-meta">Version 1.0.0-beta.3 (Build 3) · December 30, 2026 · Apple Silicon (M1–M4) · macOS 15+</div>
-    </header>
-
-    <div class="layout">
-      <div class="main-col">
-        <div class="shot-card">
-          <img id="rfl-shot" src="/assets/rfl-studio-dark.png" alt="Really Fast Layout direct inline WYSIWYG editing" width="1440" height="900">
-          <div class="shot-foot">
-            <div class="seg-group" role="tablist" aria-label="Preview views">
-              <button class="seg-btn" type="button" role="tab" aria-selected="true"
-                data-shot="/assets/rfl-studio-dark.png"
-                data-cap="Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow">Direct Edit</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                data-shot="/assets/rfl-art-dark.png"
-                data-cap="Art Frames · 8-handle drag &amp; resize with live text wrap modes">Art Handles</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                data-shot="/assets/rfl-context-dark.png"
-                data-cap="Right-Click Menu · Context actions on text, art, tables &amp; covers">Context Menu</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                data-shot="/assets/rfl-print-dark.png"
-                data-cap="Print Proofing · Catch over-inked pages before going to press">Ink Map</button>
-              <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                data-shot="/assets/rfl-cover-light.png"
-                data-cap="Cover Wrap · Edit Front, Spine, Back &amp; Barcode slots directly">Cover Wrap</button>
-            </div>
-            <span class="shot-cap" id="rfl-cap">Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow</span>
-          </div>
-        </div>
-
-        <div class="feat-grid">
-          <div class="feat">
-            <div class="feat-k">Click-to-Edit &amp; Fonts</div>
-            <h3>Direct Editing Right on the Page</h3>
-            <p>Double-click any heading, paragraph, table cell, or cover slot to edit inline with <span class="mono">⌘B</span>/<span class="mono">⌘I</span> formatting and full <span class="mono">⌘Z</span> undo. Drag 8-handle art frames &amp; margin guides, right-click anywhere, and drop in custom <span class="mono">.ttf</span>/<span class="mono">.otf</span> typefaces.</p>
-          </div>
-          <div class="feat">
-            <div class="feat-k">No Proof Surprises</div>
-            <h3>Real CMYK Proofing &amp; Ink Maps</h3>
-            <p>Spot washed-out colors, out-of-gamut art, and over-inked pages before spending a dollar on physical proofs — with automatic Ultrawide &amp; Dual-Monitor live proofing.</p>
-          </div>
-          <div class="feat">
-            <div class="feat-k">Publish Once</div>
-            <h3>6 Synchronized Editions</h3>
-            <p>Export DriveThruRPG PDF/X-1a, Offset PDF/X-4, Tagged Screen PDF, Home Print B&amp;W, EPUB 3.3, and Foundry VTT packs from one ordinary Markdown folder.</p>
-          </div>
-          <div class="feat">
-            <div class="feat-k">Try Instantly</div>
-            <h3>Built-In Sample Book · Zero Accounts</h3>
-            <p>No logins, no subscriptions, and zero cloud lock-in. Click <strong>Explore Sample Book</strong> on the welcome screen to test a complete illustrated rulebook with cover wrap right away.</p>
-          </div>
-        </div>
-
-        <div class="fb-note">
-          <strong>Beta Testing Tip:</strong> Spot anything weird, confusing, or broken? Click <strong>Feedback</strong> in the top-right toolbar right inside Really Fast Layout (or press <span class="mono">⌘K</span> → <em>Send Feedback</em>). Reports are private, send zero filenames or book text, and replies pop up right inside the app.
-        </div>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="/">Suite</a>
+      <a href="https://reallyfastpdf.com/" rel="noopener">ReallyFastPDF</a>
+      <a href="/layout/">Layout Beta</a>
+      <a href="/how-it-works/#layout-engine">How It Works</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+    <div class="mobile-menu-themes">
+      <span class="mobile-menu-label">Craft Viewing Booth</span>
+      <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+        <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
       </div>
-
-      <aside class="dl-rail" aria-label="Download Really Fast Layout">
-        <div class="rail-head">
-          <span class="section-eyebrow">Download Beta</span>
-          <span class="rail-ver">v1.0.0-beta.3</span>
-        </div>
-
-        <div class="dl-card dl-card-primary">
-          <div class="dl-head">
-            <span class="plat">macOS (Apple Silicon)</span>
-            <span class="meta">M1–M4 · macOS 15+</span>
-          </div>
-          <a class="btn btn-primary" href="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg">
-            <span>Download .dmg</span>
-            <span class="btn-sub">39.5 MB</span>
-          </a>
-
-          <div class="notice-box">
-            <div class="ok-tag">Developer ID Signed · Beta Preview</div>
-            <div style="margin-top:5px;">
-              Open the <strong>.dmg</strong> and drag <strong>ReallyFastLayout</strong> to <strong>Applications</strong>. Because this early beta isn't Apple-notarized yet, if macOS asks on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (one-time only) — or use the 1-line Terminal install below to skip that prompt completely.
-            </div>
-          </div>
-
-          <div class="cmd-block">
-            <div class="cmd-label">Fastest Install (Terminal · skips Gatekeeper prompt)</div>
-            <div class="cmd-row">
-              <code id="cmd-curl">curl -fsSL https://reallyfastsoftware.com/layout/install.sh | sh</code>
-              <button class="copy-btn" type="button" data-copy="cmd-curl">Copy</button>
-            </div>
-            <div class="hint-foot">Verifies SHA-256 checksum and installs directly into <span class="mono">/Applications/ReallyFastLayout.app</span>.</div>
-          </div>
-
-          <div class="sha-line">
-            DMG SHA-256: c13bc0aa3f9c56a53e54ff761e85c59e42ed55013d42759cc0af44d4bbd311ec ·
-            <a href="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/SHA256SUMS.txt">SHA256SUMS.txt</a> ·
-            <a href="/layout/latest.json">latest.json</a>
-          </div>
-        </div>
-
-        <div class="dl-card">
-          <div class="dl-head">
-            <span class="plat">What's new in beta.3</span>
-            <span class="meta">December 30, 2026</span>
-          </div>
-          <div style="font-size:13px;line-height:1.55;color:var(--rf-ink2);">
-            <strong>Full Direct-Manipulation WYSIWYG Studio</strong> (inline formatting bar, 8-handle art resize &amp; drag, draggable margin guides, direct Cover Wrap slot editing, and right-click context menus everywhere), <strong>Contextual Inspector + Settings (<span class="mono">⌘,</span>)</strong>, <strong>Native macOS Menus + Check for Updates…</strong>, silky <strong>120 Hz fullscreen reveal</strong>, and a <strong>Books ▾ switcher</strong>.
-          </div>
-        </div>
-      </aside>
     </div>
-
-    <footer>
-      <span>Really Fast Layout v1.0.0-beta.3 · Really Fast Software</span>
-      <span>
-        <a href="/">Home</a> ·
-        <a href="/how-it-works/#layout-engine">How It Works</a> ·
-        <a href="https://reallyfastpdf.com/" rel="noopener">ReallyFastPDF</a> ·
-        <a href="https://github.com/really-fast-software" rel="noopener">GitHub</a>
-      </span>
-    </footer>
   </div>
 
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const q = new URLSearchParams(location.search).get("theme");
-      const saved = localStorage.getItem("rfs-theme");
-      const init = (q === "light" || q === "dark") ? q : ((saved === "light" || saved === "dark") ? saved : "dark");
-      function setTheme(t) {
-        root.setAttribute("data-theme", t);
-        try { localStorage.setItem("rfs-theme", t); } catch (_) {}
-        document.querySelectorAll("[data-set-theme]").forEach((b) => {
-          b.setAttribute("aria-pressed", b.getAttribute("data-set-theme") === t ? "true" : "false");
-        });
-      }
-      document.querySelectorAll("[data-set-theme]").forEach((b) => {
-        b.addEventListener("click", () => setTheme(b.getAttribute("data-set-theme")));
-      });
-      setTheme(init);
+  <main id="main">
+    <section class="hero" style="padding-bottom: clamp(28px, 4vw, 48px);">
+      <div class="container">
+        <div class="meta-strip">
+          <div class="meta-strip-group">
+            <span class="cmyk-bar" aria-hidden="true"><i class="cmyk-c"></i><i class="cmyk-m"></i><i class="cmyk-y"></i><i class="cmyk-k"></i></span>
+            <span style="color:var(--rf-layout-accent-ink);">macOS Apple Silicon Beta · v1.0.0-beta.3</span>
+          </div>
+          <div class="meta-strip-group">
+            <span>Build 3 · December 30, 2026</span>
+            <span>M1–M4 · macOS 15+</span>
+          </div>
+        </div>
 
-      const img = document.getElementById("rfl-shot");
-      const cap = document.getElementById("rfl-cap");
-      document.querySelectorAll("[data-shot]").forEach((t) => {
-        t.addEventListener("click", () => {
-          document.querySelectorAll("[data-shot]").forEach((x) => x.setAttribute("aria-selected", "false"));
-          t.setAttribute("aria-selected", "true");
-          img.src = t.getAttribute("data-shot");
-          cap.textContent = t.getAttribute("data-cap");
-        });
-      });
+        <h1 class="hero-display hero-display--compact">Really Fast Layout</h1>
+        <p class="hero-lead" style="margin-top: 16px;">
+          Turn a manuscript into a press-ready book in minutes. Double-click any text or cover slot to edit directly on the page, drag art frames and margin guides, catch print issues before ordering a proof, and export six synchronized editions in one click.
+        </p>
+      </div>
+    </section>
 
-      document.querySelectorAll("[data-copy]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const el = document.getElementById(btn.getAttribute("data-copy"));
-          if (!el) return;
-          navigator.clipboard.writeText(el.textContent.trim()).then(() => {
-            const old = btn.textContent;
-            btn.textContent = "Copied";
-            setTimeout(() => { btn.textContent = old; }, 1400);
-          });
-        });
-      });
-    })();
-  </script>
+    <section class="section" style="padding-top: clamp(28px, 4vw, 48px);">
+      <div class="container">
+        <div class="dl-layout">
+          <div class="main-col">
+            <div class="stage-wrap" data-shot-stage>
+              <span class="reg-mark reg-tl" aria-hidden="true"></span>
+              <span class="reg-mark reg-tr" aria-hidden="true"></span>
+              <span class="reg-mark reg-bl" aria-hidden="true"></span>
+              <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+              <div class="stage-top">
+                <div class="seg-group" role="tablist" aria-label="Really Fast Layout preview views"
+                  data-shot-tablist
+                  data-target-img="rfl-dl-img"
+                  data-target-cap="rfl-dl-cap"
+                  data-target-frame="rfl-dl-frame">
+                  <button class="seg-btn" type="button" role="tab" aria-selected="true"
+                    data-label="Really Fast Layout · Direct Edit"
+                    data-webp="/assets/rfl-studio-dark.webp"
+                    data-shot="/assets/rfl-studio-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout direct inline WYSIWYG editing"
+                    data-cap="Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow">Direct Edit</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Art Handles"
+                    data-webp="/assets/rfl-art-dark.webp"
+                    data-shot="/assets/rfl-art-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout 8-handle Cyan art frame resize and text wrap"
+                    data-cap="Art Frames · 8-handle drag &amp; resize with live text wrap modes">Art Handles</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Context Menu"
+                    data-webp="/assets/rfl-context-dark.webp"
+                    data-shot="/assets/rfl-context-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout right-click context menu on a book spread"
+                    data-cap="Right-Click Menu · Context actions on text, art, tables &amp; covers">Context Menu</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Ink Map"
+                    data-webp="/assets/rfl-print-dark.webp"
+                    data-shot="/assets/rfl-print-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map"
+                    data-cap="Print Proofing · Catch over-inked pages (239.6% / 240% TAC) before press">Ink Map</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Cover Wrap"
+                    data-webp="/assets/rfl-cover-light.webp"
+                    data-shot="/assets/rfl-cover-light.png"
+                    data-tone="light"
+                    data-alt="Really Fast Layout paperback cover wrap editor"
+                    data-cap="Cover Wrap · Edit Front, Spine, Back &amp; Barcode slots directly">Cover Wrap</button>
+                </div>
+              </div>
+
+              <div class="stage-viewport">
+                <div class="shot-frame" id="rfl-dl-frame" data-shot-tone="dark">
+                  <picture>
+                    <source srcset="/assets/rfl-studio-dark.webp" type="image/webp">
+                    <img id="rfl-dl-img"
+                      src="/assets/rfl-studio-dark.png"
+                      alt="Really Fast Layout direct inline WYSIWYG editing"
+                      data-lightbox-label="Really Fast Layout · Direct Edit"
+                      data-lightbox-cap="Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow"
+                      width="1440" height="900" fetchpriority="high">
+                  </picture>
+                  <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect screenshot at full size">Inspect ↗</button>
+                </div>
+              </div>
+
+              <div class="stage-foot">
+                <span class="shot-cap" id="rfl-dl-cap">Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow</span>
+              </div>
+            </div>
+
+            <div class="feat-grid">
+              <div class="feat">
+                <div class="feat-k">Click-to-Edit &amp; Fonts</div>
+                <h2>Direct Editing Right on the Page</h2>
+                <p>Double-click any heading, paragraph, table cell, or cover slot to edit inline with <span class="mono">⌘B</span>/<span class="mono">⌘I</span> formatting and full <span class="mono">⌘Z</span> undo. Drag 8-handle art frames &amp; margin guides, right-click anywhere, and drop in custom <span class="mono">.ttf</span>/<span class="mono">.otf</span> typefaces.</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k">No Proof Surprises</div>
+                <h2>Real CMYK Proofing &amp; Ink Maps</h2>
+                <p>Spot washed-out colors, out-of-gamut art, and over-inked pages before spending a dollar on physical proofs — with automatic Ultrawide &amp; Dual-Monitor live proofing.</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k">Publish Once</div>
+                <h2>6 Synchronized Editions</h2>
+                <p>Export DriveThruRPG PDF/X-1a, Offset PDF/X-4, Tagged Screen PDF, Home Print B&amp;W, EPUB 3.3, and Foundry VTT packs from one ordinary Markdown folder.</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k">Try Instantly</div>
+                <h2>Built-In Sample Book · Zero Accounts</h2>
+                <p>No logins, no subscriptions, and zero cloud lock-in. Click <strong>Explore Sample Book</strong> on the welcome screen to test a complete illustrated rulebook with cover wrap right away.</p>
+              </div>
+            </div>
+
+            <div class="fb-note">
+              <strong>Beta Testing Tip:</strong> Spot anything weird, confusing, or broken? Click <strong>Feedback</strong> in the top-right toolbar inside Really Fast Layout (or press <span class="mono">⌘K</span> → <em>Send Feedback</em>). Reports are private, send zero filenames or book text, and replies pop up right inside the app.
+            </div>
+          </div>
+
+          <aside class="dl-rail" aria-label="Download Really Fast Layout">
+            <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;">
+              <span class="section-kicker" style="color:var(--rf-layout-accent-ink);margin:0;">Download Beta</span>
+              <span class="mono" style="font-size:11px;color:var(--rf-ink3);">v1.0.0-beta.3</span>
+            </div>
+
+            <div class="dl-card dl-card--primary">
+              <div class="dl-head">
+                <span class="dl-plat">macOS (Apple Silicon)</span>
+                <span class="dl-meta">M1–M4 · macOS 15+</span>
+              </div>
+              <a class="btn btn-layout btn-full" href="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg">
+                <span>Download .dmg</span>
+                <span class="btn-sub">39.5 MB</span>
+              </a>
+
+              <div class="notice-box">
+                <div class="notice-tag">Developer ID Signed · Beta Preview</div>
+                Open the <strong>.dmg</strong> and drag <strong>ReallyFastLayout</strong> to <strong>Applications</strong>. Because this early beta isn’t Apple-notarized yet, if macOS asks on first launch, open <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> (one-time only) — or use the Terminal command below to skip that prompt.
+              </div>
+
+              <div class="cmd-block">
+                <div class="cmd-label">Fastest Install (Terminal · skips Gatekeeper prompt)</div>
+                <div class="cmd-surface">
+                  <code id="cmd-curl">curl -fsSL https://reallyfastsoftware.com/layout/install.sh | sh</code>
+                  <div class="cmd-surface-foot">
+                    <span class="cmd-status" id="cmd-curl-status" aria-live="polite">ZIP installer: 38.5 MB · SHA-256 verified</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-curl" data-copy-status="cmd-curl-status">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sha-box">
+                <span>DMG SHA-256 (39.5 MB)</span>
+                <span class="sha-digest">c13bc0aa3f9c56a53e54ff761e85c59e42ed55013d42759cc0af44d4bbd311ec</span>
+                <div class="sha-links">
+                  <a class="inline-link" href="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/SHA256SUMS.txt">SHA256SUMS.txt</a>
+                  <a class="inline-link" href="/layout/latest.json">latest.json</a>
+                  <a class="inline-link" href="/layout/install.sh">install.sh</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="dl-card">
+              <div class="dl-head">
+                <span class="dl-plat">What’s new in beta.3</span>
+                <span class="dl-meta">Dec 30, 2026</span>
+              </div>
+              <p style="margin:0;font-size:13px;line-height:1.55;color:var(--rf-ink2);">
+                <strong>Full Direct-Manipulation WYSIWYG Studio</strong> (inline formatting bar, 8-handle art resize &amp; drag, draggable margin guides, direct Cover Wrap slot editing, and right-click context menus everywhere), <strong>Contextual Inspector + Settings (<span class="mono">⌘,</span>)</strong>, <strong>Native macOS Menus + Check for Updates…</strong>, silky <strong>120 Hz fullscreen reveal</strong>, and a <strong>Books ▾ switcher</strong>.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="brand-mark" aria-hidden="true" style="width:14px;height:14px;">
+          <span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>Really Fast Layout v1.0.0-beta.3 · Really Fast Software</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="https://reallyfastpdf.com/" rel="noopener">ReallyFastPDF</a>
+        <a href="/how-it-works/#layout-engine">How It Works</a>
+        <a href="/llms.txt">llms.txt</a>
+        <a href="https://github.com/really-fast-software" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-resolution inspection lightbox -->
+  <div class="lightbox" id="rfs-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <span class="lb-title" id="lb-title">Specimen View</span>
+        <button class="copy-btn" type="button" data-lb-close>Close (Esc)</button>
+      </div>
+      <div class="lb-body">
+        <img class="lb-img" alt="">
+      </div>
+      <div class="lb-foot"><span class="lb-cap"></span></div>
+    </div>
+  </div>
+
+  <script src="/site.js" defer></script>
 </body>
 </html>

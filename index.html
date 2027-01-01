@@ -3,20 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var v = ["dark", "light", "sepia", "night"];
+      var q = new URLSearchParams(location.search).get("theme");
+      var s = null;
+      try { s = localStorage.getItem("rfs-theme"); } catch (_) {}
+      var t = v.indexOf(q) !== -1 ? q : (v.indexOf(s) !== -1 ? s : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
   <title>Really Fast Software — Instant PDF &amp; Book Publishing Apps</title>
-  <meta name="description" content="Open 500-page PDFs instantly, search entire libraries as you type, and lay out print-ready books without subscriptions, accounts, or lag.">
+  <meta name="description" content="Open 450-page illustrated PDFs at 147 pp/s, search entire libraries in 0.10 ms, and lay out press-ready books with zero lag, zero accounts, and zero subscriptions.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="canonical" href="https://reallyfastsoftware.com/">
   <link rel="alternate" type="text/markdown" title="LLMs Summary" href="https://reallyfastsoftware.com/llms.txt">
   <link rel="alternate" type="text/markdown" title="LLMs Full Documentation" href="https://reallyfastsoftware.com/llms-full.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Really Fast Software">
   <meta property="og:title" content="Really Fast Software — Software that never makes you wait.">
-  <meta property="og:description" content="Open 500-page illustrated books in a blink, search entire folders as you type, and publish press-ready print &amp; digital editions without subscriptions.">
+  <meta property="og:description" content="Open 450-page illustrated books in a blink, search entire folders as you type, and publish press-ready print &amp; digital editions without subscriptions.">
   <meta property="og:url" content="https://reallyfastsoftware.com/">
   <meta property="og:image" content="https://reallyfastsoftware.com/assets/rfl-studio-dark.png">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,11 +50,7 @@
         "url": "https://reallyfastpdf.com/",
         "downloadUrl": "https://reallyfastpdf.com/",
         "description": "Instant PDF viewer and editor built for massive, image-heavy books and reference libraries with live multi-PDF folder search, Smart Copy, forms, markup, signatures, and OCR.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       },
       {
         "@type": "SoftwareApplication",
@@ -53,191 +60,420 @@
         "softwareVersion": "1.0.0-beta.3",
         "url": "https://reallyfastsoftware.com/layout/",
         "downloadUrl": "https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg",
-        "description": "Direct-manipulation WYSIWYG book and TTRPG layout studio with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, and simultaneous 6-channel export (DriveThruRPG PDF/X-1a, Offset PDF/X-4, Screen PDF/UA, Home Print B&W, EPUB 3.3, and Foundry VTT).",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "description": "Direct-manipulation WYSIWYG book and TTRPG layout studio with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, and simultaneous 6-channel export.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
       }
     ]
   }
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <header class="topbar">
     <div class="container topbar-inner">
       <a class="brand" href="/" aria-label="Really Fast Software home">
         <span class="brand-mark" aria-hidden="true">
-          <span class="m1"></span>
-          <span class="m2"></span>
-          <span class="m3"></span>
-          <span class="m4"></span>
+          <span class="m1"></span><span class="m2"></span>
+          <span class="m3"></span><span class="m4"></span>
         </span>
         <span>Really Fast Software</span>
       </a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link hide-sm" href="#apps">Apps</a>
-        <a class="nav-link hide-sm" href="#why">Why Switch</a>
+
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a class="nav-link" href="/" aria-current="page">Suite</a>
+        <a class="nav-link" href="#reallyfastpdf">PDF</a>
+        <a class="nav-link" href="#reallyfastlayout">Layout</a>
+        <a class="nav-link" href="/layout/">Download</a>
         <a class="nav-link" href="/how-it-works/">How It Works</a>
-        <div class="theme-seg" role="group" aria-label="Theme">
+      </nav>
+
+      <div class="topbar-right">
+        <div class="theme-seg" role="group" aria-label="Viewing booth mode">
           <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
           <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+          <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
         </div>
-      </nav>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- Hero: Pure Consumer Value + Immediate Conversion -->
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="/">Suite</a>
+      <a href="#reallyfastpdf">ReallyFastPDF</a>
+      <a href="#reallyfastlayout">Really Fast Layout</a>
+      <a href="/layout/">Download Layout Beta</a>
+      <a href="/how-it-works/">How It Works</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+    <div class="mobile-menu-themes">
+      <span class="mobile-menu-label">Craft Viewing Booth</span>
+      <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+        <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <!-- Hero: Swiss Prepress Editorial -->
     <section class="hero">
       <div class="container">
-        <h1>Software that never makes you wait.</h1>
-        <p class="hero-lead">
-          Open 500-page illustrated books in a blink, search entire libraries as you type, and publish print-ready books — with zero lag, zero accounts, and zero subscriptions.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-pdf" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
-          <a class="btn btn-layout" href="/layout/">Try Really Fast Layout →</a>
-          <a class="btn btn-ghost" href="/how-it-works/">See How It Works</a>
-        </div>
-
-        <div class="metrics" aria-label="Core benefits">
-          <div class="metric-cell">
-            <div class="metric-val">Instant</div>
-            <div class="metric-label">Zero Lag on Huge Files</div>
-            <div class="metric-desc">Open, scroll, and search 450-page illustrated books with zero spinning wheels or beachballs.</div>
+        <div class="meta-strip">
+          <div class="meta-strip-group">
+            <span><span class="meta-dot" aria-hidden="true"></span>Native 120 Hz Suite</span>
+            <span>Zero Subscriptions · Zero Accounts</span>
           </div>
-          <div class="metric-cell">
-            <div class="metric-val">$0<span class="metric-unit">/mo</span></div>
-            <div class="metric-label">No Subscription Tax</div>
-            <div class="metric-desc">Stop paying monthly rent just to read PDFs or lay out a book you already wrote.</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">6<span class="metric-unit">editions</span></div>
-            <div class="metric-label">Publish Everywhere Once</div>
-            <div class="metric-desc">Export print-on-demand, offset press, accessible PDF, home B&amp;W, EPUB, and VTT together.</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-val">100<span class="metric-unit">%</span></div>
-            <div class="metric-label">Private &amp; Offline</div>
-            <div class="metric-desc">Your files stay in ordinary folders on your drive. No logins, no forced cloud uploads.</div>
+          <div class="meta-strip-group">
+            <span>macOS · Windows · iOS · Android · Chrome</span>
+            <span class="cmyk-bar" aria-hidden="true"><i class="cmyk-c"></i><i class="cmyk-m"></i><i class="cmyk-y"></i><i class="cmyk-k"></i></span>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Flagship Products -->
-    <section class="section" id="apps">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <div class="section-kicker">The Suite</div>
-            <h2 class="section-title">Two focused tools built for heavy books.</h2>
-          </div>
-          <p class="section-sub">
-            Whether you spend your week reading massive reference manuals or shipping illustrated books to print, both apps feel effortless from the first click.
+        <h1 class="hero-display">Software that never makes you wait.</h1>
+
+        <div class="hero-subrow">
+          <p class="hero-lead">
+            Open 450-page illustrated books in a blink, search entire reference libraries as you type, and lay out print-ready editions — native, offline, and free of monthly rent.
           </p>
+          <div class="hero-actions">
+            <a class="btn btn-pdf btn-lg" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
+            <a class="btn btn-layout btn-lg" href="/layout/">Download Layout Beta →</a>
+            <a class="btn btn-ghost btn-lg" href="/how-it-works/">How It Works</a>
+          </div>
         </div>
 
-        <div class="product-stack">
-          <!-- Product 1: ReallyFastPDF -->
-          <article class="product-card" id="reallyfastpdf">
-            <div class="product-bar">
-              <div class="product-id">
-                <span class="accent-swatch pdf" aria-hidden="true"></span>
-                <h3 class="product-name">ReallyFastPDF</h3>
-                <span class="product-platforms">macOS · Windows · iOS · Android · Chrome</span>
-              </div>
-              <span class="status-tag"><span class="dot-ok" aria-hidden="true"></span>Available Now</span>
-            </div>
-            <div class="product-body">
-              <div>
-                <h4 class="product-headline">Find any rule, table, or quote in milliseconds.</h4>
-                <p class="product-copy">
-                  Stop waiting 15 seconds for a 400-page rulebook or manual to load. ReallyFastPDF opens gigantic illustrated PDFs instantly, searches whole folders while you type, and lets you mark up, sign, and copy clean text without friction.
-                </p>
-                <ul class="spec-list">
-                  <li><span class="spec-key">Folder Search</span><span>Search across 75+ books at once and jump straight to highlighted results.</span></li>
-                  <li><span class="spec-key">Smart Copy</span><span>Copy clean paragraphs and tables out of multi-column books without mangled line breaks.</span></li>
-                  <li><span class="spec-key">Edit &amp; Sign</span><span>Fill forms, highlight, sign, reorder pages, run OCR, and save safely in place.</span></li>
-                  <li><span class="spec-key">Every Device</span><span>Fast native experience on Mac, Windows, iPhone, iPad, Android, and Chrome.</span></li>
-                </ul>
-                <div class="product-ctas">
-                  <a class="btn btn-pdf" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
-                  <a class="btn btn-ghost" href="/how-it-works/#pdf-engine">What’s Inside</a>
-                </div>
-              </div>
-              <div class="shot-col">
-                <div class="shot-frame">
-                  <img src="assets/rfp-search-dark.jpg" alt="ReallyFastPDF instant multi-PDF folder search across 75 books" width="1600" height="1078" loading="eager">
-                </div>
-                <div class="shot-tabs">
-                  <span class="shot-caption">Search an entire library of books as you type</span>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Product 2: Really Fast Layout -->
-          <article class="product-card" id="reallyfastlayout">
-            <div class="product-bar">
-              <div class="product-id">
-                <span class="accent-swatch layout" aria-hidden="true"></span>
-                <h3 class="product-name">Really Fast Layout</h3>
-                <span class="cmyk-bar" aria-label="CMYK press calibration strip">
-                  <i class="cmyk-c"></i><i class="cmyk-m"></i><i class="cmyk-y"></i><i class="cmyk-k"></i>
-                </span>
-                <span class="product-platforms">macOS Beta (Apple Silicon) · CLI</span>
-              </div>
-              <span class="status-tag"><span class="dot-ok" aria-hidden="true"></span>macOS Beta · v1.0.0-beta.3</span>
-            </div>
-            <div class="product-body">
-              <div>
-                <h4 class="product-headline">Turn a manuscript into a press-ready book in minutes.</h4>
-                <p class="product-copy">
-                  Skip the $240/year layout subscription and days of manual re-exporting. Click directly on any page, art frame, margin, or cover to edit visually — catch print mistakes before ordering a proof, and export every edition in one click.
-                </p>
-                <ul class="spec-list">
-                  <li><span class="spec-key">Click-to-Edit</span><span>Double-click any heading, paragraph, table, or cover slot right on the spread with live reflow.</span></li>
-                  <li><span class="spec-key">No Proof Surprises</span><span>See real CMYK color, out-of-gamut warnings, and over-inked pages before sending to press.</span></li>
-                  <li><span class="spec-key">Auto Covers</span><span>Front, back, and spine stay perfectly sized to your exact page count and paper stock.</span></li>
-                  <li><span class="spec-key">6 Editions</span><span>Ship DriveThruRPG, offset press, accessible PDF, home B&amp;W, EPUB 3.3, and Foundry VTT together.</span></li>
-                </ul>
-                <div class="product-ctas">
-                  <a class="btn btn-layout" href="/layout/">Download macOS Beta →</a>
-                  <a class="btn btn-ghost" href="/how-it-works/#layout-engine">What’s Inside</a>
-                </div>
-              </div>
-              <div class="shot-col">
-                <div class="shot-frame">
-                  <img id="rfl-shot-img" src="assets/rfl-studio-dark.png" alt="Really Fast Layout direct inline editing on a book spread" width="1440" height="900" loading="lazy">
-                </div>
-                <div class="shot-tabs">
-                  <div class="seg-group" role="tablist" aria-label="Really Fast Layout views">
-                    <button class="seg-btn" type="button" role="tab" aria-selected="true"
-                      data-shot="assets/rfl-studio-dark.png"
-                      data-alt="Really Fast Layout direct inline editing on a book spread"
-                      data-cap="Click any text on the page to edit inline">Direct Edit</button>
-                    <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                      data-shot="assets/rfl-print-dark.png"
-                      data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map"
-                      data-cap="Catch over-inked pages before sending to print">Print Proofing</button>
-                    <button class="seg-btn" type="button" role="tab" aria-selected="false"
-                      data-shot="assets/rfl-cover-light.png"
-                      data-alt="Really Fast Layout paperback cover wrap editor"
-                      data-cap="Front, spine, and back cover auto-sized to your page count">Cover Wrap</button>
-                  </div>
-                  <span class="shot-caption" id="rfl-shot-cap">Click any text on the page to edit inline</span>
-                </div>
-              </div>
-            </div>
-          </article>
+        <div class="proof-ledger" aria-label="Measured highlights">
+          <div class="proof-cell">
+            <div class="proof-val">147<span class="proof-unit">pp/s</span></div>
+            <div class="proof-label">450-Page CMYK Render</div>
+            <div class="proof-desc">Measured on M4 Pro at 144 dpi — 47× faster than Chrome PDFium and 12× faster than Preview.</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">0.10<span class="proof-unit">ms</span></div>
+            <div class="proof-label">Warm Full-Book Search</div>
+            <div class="proof-desc">Type a phrase and jump directly to matching pages across entire folders of illustrated PDFs.</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">$0<span class="proof-unit">/mo</span></div>
+            <div class="proof-label">No Subscription Tax</div>
+            <div class="proof-desc">Local files in ordinary folders on your own drive. No logins, no forced cloud lock-in.</div>
+          </div>
+          <div class="proof-cell">
+            <div class="proof-val">6<span class="proof-unit">targets</span></div>
+            <div class="proof-label">Publish Everywhere Once</div>
+            <div class="proof-desc">DriveThruRPG, offset press, accessible screen PDF, home B&amp;W, EPUB 3.3, and Foundry VTT together.</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Why People Switch (Consumer Benefits, Zero Jargon) -->
+    <!-- Cinema-Scale Specimen Stage (Full Suite Proofing Table) -->
+    <section class="stage-section" aria-label="Interactive software specimen">
+      <div class="container">
+        <div class="stage-wrap" data-shot-stage>
+          <span class="reg-mark reg-tl" aria-hidden="true"></span>
+          <span class="reg-mark reg-tr" aria-hidden="true"></span>
+          <span class="reg-mark reg-bl" aria-hidden="true"></span>
+          <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+          <div class="stage-top">
+            <div class="stage-title-row">
+              <span class="stage-kicker">Specimen Bench</span>
+              <span class="mono" id="hero-specimen-index" style="font-size:11px;color:var(--rf-ink3);">01 / 06</span>
+            </div>
+            <div class="seg-group" role="tablist" aria-label="Suite specimens"
+              data-shot-tablist
+              data-target-img="hero-specimen-img"
+              data-target-cap="hero-specimen-cap"
+              data-target-frame="hero-specimen-frame"
+              data-target-index="hero-specimen-index">
+              <button class="seg-btn" type="button" role="tab" aria-selected="true"
+                data-label="ReallyFastPDF · Folder Search"
+                data-webp="/assets/rfp-search-dark.webp"
+                data-shot="/assets/rfp-search-dark.jpg"
+                data-tone="dark"
+                data-alt="ReallyFastPDF searching 75 NASA Saturn PDFs for Enceladus in 0.0 milliseconds"
+                data-cap="ReallyFastPDF · 75 PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books">PDF Search</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                data-label="Really Fast Layout · Direct Edit"
+                data-webp="/assets/rfl-studio-dark.webp"
+                data-shot="/assets/rfl-studio-dark.png"
+                data-tone="dark"
+                data-alt="Really Fast Layout inline editing of The Salt Cathedral of Kar-Shul spread"
+                data-cap="Really Fast Layout · Double-click any heading, paragraph, or table right on the spread">Direct Edit</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                data-label="Really Fast Layout · Art Wrap"
+                data-webp="/assets/rfl-art-dark.webp"
+                data-shot="/assets/rfl-art-dark.png"
+                data-tone="dark"
+                data-alt="Really Fast Layout 8-handle Cyan art frame resize and live contour text wrap"
+                data-cap="Really Fast Layout · Drag 8-handle art frames with live multi-column contour wrap">Art Wrap</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                data-label="Really Fast Layout · Ink Map"
+                data-webp="/assets/rfl-print-dark.webp"
+                data-shot="/assets/rfl-print-dark.png"
+                data-tone="dark"
+                data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map showing 239.6% peak TAC"
+                data-cap="Really Fast Layout · Live 300-DPI Total Ink Coverage heat map (239.6% / 240% limit)">Ink Map</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                data-label="Really Fast Layout · Cover Wrap"
+                data-webp="/assets/rfl-cover-light.webp"
+                data-shot="/assets/rfl-cover-light.png"
+                data-tone="light"
+                data-alt="Really Fast Layout paperback cover wrap editor in Light Booth mode"
+                data-cap="Really Fast Layout · Front, spine, and back cover auto-sized to exact page count (Light Booth)">Cover Wrap</button>
+              <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                data-label="Really Fast Layout · Context Menu"
+                data-webp="/assets/rfl-context-dark.webp"
+                data-shot="/assets/rfl-context-dark.png"
+                data-tone="dark"
+                data-alt="Really Fast Layout right-click contextual actions on a book spread"
+                data-cap="Really Fast Layout · Context menus on every heading, frame, table, and cover slot">Context Menu</button>
+            </div>
+          </div>
+
+          <div class="stage-viewport">
+            <div class="shot-frame" id="hero-specimen-frame" data-shot-tone="dark">
+              <picture>
+                <source srcset="/assets/rfp-search-dark.webp" type="image/webp">
+                <img id="hero-specimen-img"
+                  src="/assets/rfp-search-dark.jpg"
+                  alt="ReallyFastPDF searching 75 NASA Saturn PDFs for Enceladus in 0.0 milliseconds"
+                  data-lightbox-label="ReallyFastPDF · Folder Search"
+                  data-lightbox-cap="ReallyFastPDF · 75 PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books"
+                  width="1600" height="1078" fetchpriority="high">
+              </picture>
+              <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect screenshot at full size">Inspect ↗</button>
+            </div>
+          </div>
+
+          <div class="stage-foot">
+            <span class="shot-cap" id="hero-specimen-cap">ReallyFastPDF · 75 PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books</span>
+            <span class="mono" style="font-size:11px;color:var(--rf-ink3);">Use ← / → keys on tabs · Real unretouched captures</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 01: ReallyFastPDF -->
+    <section class="chapter chapter--pdf" id="reallyfastpdf">
+      <div class="container">
+        <div class="chapter-rail">
+          <div class="chapter-id">
+            <span class="pdf-badge" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M9.4 1.5 3.6 9h4.1l-1.1 5.5L12.4 7H8.3l1.1-5.5z"/>
+              </svg>
+            </span>
+            <span class="chapter-num">01</span>
+            <h2 class="chapter-name">ReallyFastPDF</h2>
+            <span class="chapter-platforms">macOS 15+ · Windows · iOS · Android · Chrome · Web SDK</span>
+          </div>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Available Now · MIT</span>
+        </div>
+
+        <div class="chapter-grid">
+          <div data-reveal>
+            <h3 class="chapter-headline">Find any rule, table, or quote in milliseconds.</h3>
+            <p class="chapter-copy">
+              Stop waiting for a 450-page illustrated rulebook or manual to rasterize. ReallyFastPDF opens gigantic PDFs instantaneously, searches entire folders while you type, and handles markup, forms, signatures, and OCR without Electron bloat.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-key">Folder Search</span><span>Index 75+ books at once and jump straight to highlighted results across every file.</span></li>
+              <li><span class="spec-key">Smart Copy</span><span>Extract clean paragraphs and tables from multi-column layouts without broken line wraps.</span></li>
+              <li><span class="spec-key">Edit &amp; Sign</span><span>Fill forms, highlight, sign, reorder pages, run OCR, and save atomically in place.</span></li>
+              <li><span class="spec-key">Every Device</span><span>Native Metal/D3D11 desktop apps, iOS &amp; Android, Chrome extension, and a ~3 MB Wasm SDK.</span></li>
+            </ul>
+
+            <div class="cmd-inline">
+              <code id="brew-rfp">brew install --cask reallyfastpdf</code>
+              <button class="copy-btn" type="button" data-copy="brew-rfp" data-copy-status="brew-rfp-status">Copy</button>
+            </div>
+            <span class="sr-only" id="brew-rfp-status" aria-live="polite"></span>
+
+            <div class="chapter-ctas">
+              <a class="btn btn-pdf" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
+              <a class="btn btn-ghost" href="/how-it-works/#pdf-engine">Engine Internals</a>
+            </div>
+          </div>
+
+          <div class="chapter-media" data-reveal>
+            <div class="shot-frame" data-shot-tone="dark">
+              <picture>
+                <source srcset="/assets/rfp-search-dark.webp" type="image/webp">
+                <img src="/assets/rfp-search-dark.jpg"
+                  alt="ReallyFastPDF live multi-PDF folder search across 75 illustrated books"
+                  data-lightbox-label="ReallyFastPDF · Folder Search"
+                  data-lightbox-cap="Live folder search across 75 NASA Saturn PDFs (6,980 pages)"
+                  width="1600" height="1078" loading="lazy">
+              </picture>
+              <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect ReallyFastPDF screenshot">Inspect ↗</button>
+            </div>
+
+            <div class="bench-panel" aria-label="450-page CMYK PDF render speed comparison">
+              <div class="bench-head">
+                <span class="bench-title">450-Page CMYK Book Render (101 MB · 144 dpi)</span>
+                <span class="bench-meta">M4 Pro · Higher is faster</span>
+              </div>
+              <div class="bench-row bench-row--hero">
+                <span class="bench-name">ReallyFastPDF</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 100%;"></div></div>
+                <span class="bench-val">147 pp/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Apple Preview</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 8.5%;"></div></div>
+                <span class="bench-val">12.5 pp/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Chrome PDFium</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 2.1%;"></div></div>
+                <span class="bench-val">3.1 pp/s</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chapter 02: Really Fast Layout -->
+    <section class="chapter chapter--layout" id="reallyfastlayout">
+      <div class="container">
+        <div class="chapter-rail">
+          <div class="chapter-id">
+            <span class="layout-badge" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <rect x="2" y="2.5" width="5.5" height="11" rx="0.6"/>
+                <rect x="8.5" y="2.5" width="5.5" height="11" rx="0.6"/>
+              </svg>
+            </span>
+            <span class="chapter-num">02</span>
+            <h2 class="chapter-name">Really Fast Layout</h2>
+            <span class="cmyk-bar" aria-label="CMYK press calibration strip"><i class="cmyk-c"></i><i class="cmyk-m"></i><i class="cmyk-y"></i><i class="cmyk-k"></i></span>
+            <span class="chapter-platforms">macOS Beta (Apple Silicon) · CLI · MCP</span>
+          </div>
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>v1.0.0-beta.3</span>
+        </div>
+
+        <div class="chapter-grid chapter-grid--reverse">
+          <div data-reveal>
+            <h3 class="chapter-headline">Turn a manuscript into a press-ready book in minutes.</h3>
+            <p class="chapter-copy">
+              Skip the $240/year layout subscription and days of manual re-exporting. Edit text, tables, art frames, margin guides, and cover wraps right on the spread — verify CMYK ink limits before ordering a proof, and export six synchronized editions in one click.
+            </p>
+            <ul class="spec-list">
+              <li><span class="spec-key">Click-to-Edit</span><span>Double-click any heading, paragraph, table cell, or cover slot directly on the spread with live reflow.</span></li>
+              <li><span class="spec-key">Print Proofing</span><span>Real ICC CMYK soft-proofing, out-of-gamut alerts, C·M·Y·K plates, and 300-DPI TAC heat maps.</span></li>
+              <li><span class="spec-key">Auto Covers</span><span>Front, spine, back, and barcode stay sized to your exact page count and paper stock.</span></li>
+              <li><span class="spec-key">Agent-Ready</span><span>Every visual action maps cleanly to deterministic JSON CLI commands and stdio MCP tools.</span></li>
+            </ul>
+            <div class="chapter-ctas">
+              <a class="btn btn-layout" href="/layout/">Download macOS Beta →</a>
+              <a class="btn btn-ghost" href="/how-it-works/#layout-engine">Pipeline Internals</a>
+            </div>
+          </div>
+
+          <div class="chapter-media" data-reveal>
+            <div class="stage-wrap" data-shot-stage>
+              <div class="stage-top">
+                <div class="seg-group" role="tablist" aria-label="Really Fast Layout views"
+                  data-shot-tablist
+                  data-target-img="rfl-shot-img"
+                  data-target-cap="rfl-shot-cap"
+                  data-target-frame="rfl-shot-frame">
+                  <button class="seg-btn" type="button" role="tab" aria-selected="true"
+                    data-label="Really Fast Layout · Art Handles"
+                    data-webp="/assets/rfl-art-dark.webp"
+                    data-shot="/assets/rfl-art-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout 8-handle Cyan art frame resize with contour text wrap on an illustrated bestiary spread"
+                    data-cap="8-handle art frame drag &amp; resize with live alpha-contour wrap">Art Wrap</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Direct Edit"
+                    data-webp="/assets/rfl-studio-dark.webp"
+                    data-shot="/assets/rfl-studio-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout direct inline editing on a book spread"
+                    data-cap="Double-click any heading or paragraph to edit inline with ⌘Z undo">Direct Edit</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Print Proofing"
+                    data-webp="/assets/rfl-print-dark.webp"
+                    data-shot="/assets/rfl-print-dark.png"
+                    data-tone="dark"
+                    data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map"
+                    data-cap="Catch over-inked pages (239.6% / 240% TAC) before going to press">Ink Map</button>
+                  <button class="seg-btn" type="button" role="tab" aria-selected="false"
+                    data-label="Really Fast Layout · Cover Wrap"
+                    data-webp="/assets/rfl-cover-light.webp"
+                    data-shot="/assets/rfl-cover-light.png"
+                    data-tone="light"
+                    data-alt="Really Fast Layout paperback cover wrap editor"
+                    data-cap="Front, spine, and back cover auto-sized to your exact page count">Cover Wrap</button>
+                </div>
+              </div>
+              <div class="stage-viewport">
+                <div class="shot-frame" id="rfl-shot-frame" data-shot-tone="dark">
+                  <picture>
+                    <source srcset="/assets/rfl-art-dark.webp" type="image/webp">
+                    <img id="rfl-shot-img"
+                      src="/assets/rfl-art-dark.png"
+                      alt="Really Fast Layout 8-handle Cyan art frame resize with contour text wrap on an illustrated bestiary spread"
+                      data-lightbox-label="Really Fast Layout · Art Handles"
+                      data-lightbox-cap="8-handle art frame drag &amp; resize with live alpha-contour wrap"
+                      width="1440" height="900" loading="lazy">
+                  </picture>
+                  <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect Really Fast Layout screenshot">Inspect ↗</button>
+                </div>
+              </div>
+              <div class="stage-foot">
+                <span class="shot-cap" id="rfl-shot-cap">8-handle art frame drag &amp; resize with live alpha-contour wrap</span>
+              </div>
+            </div>
+
+            <div class="target-grid" aria-label="Six synchronized export targets">
+              <div class="target-cell">
+                <div class="target-key">press_dtrpg</div>
+                <div class="target-label">PDF/X-1a:2001</div>
+                <div class="target-sub">SWOP2006 · 240% TAC</div>
+              </div>
+              <div class="target-cell">
+                <div class="target-key">press_offset</div>
+                <div class="target-label">PDF/X-4</div>
+                <div class="target-sub">CMYK · live transparency</div>
+              </div>
+              <div class="target-cell">
+                <div class="target-key">screen_bolt</div>
+                <div class="target-label">Tagged PDF/UA</div>
+                <div class="target-sub">Bookmarks · sRGB</div>
+              </div>
+              <div class="target-cell">
+                <div class="target-key">home_bw</div>
+                <div class="target-label">Home Print B&amp;W</div>
+                <div class="target-sub">Low-ink grayscale</div>
+              </div>
+              <div class="target-cell">
+                <div class="target-key">epub</div>
+                <div class="target-label">EPUB 3.3</div>
+                <div class="target-sub">Reflowable · embedded fonts</div>
+              </div>
+              <div class="target-cell">
+                <div class="target-key">vtt_foundry</div>
+                <div class="target-label">Foundry VTT</div>
+                <div class="target-sub">Typed YAML compendiums</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why People Switch (Hairline Manifesto) -->
     <section class="section" id="why">
       <div class="container">
         <div class="section-head">
@@ -245,41 +481,151 @@
             <div class="section-kicker">Why People Switch</div>
             <h2 class="section-title">Everything bloated creative suites got wrong, fixed.</h2>
           </div>
+          <p class="section-sub">
+            Zero Electron shells, zero account walls, zero visual clutter competing with your document.
+          </p>
         </div>
-        <div class="pillars">
+        <div class="pillars" data-reveal>
           <div class="pillar">
-            <div class="pillar-num">01 / BUILT FOR SPEED</div>
+            <div class="pillar-num">01 / Speed is the Aesthetic</div>
             <h3>Feels like flipping real paper.</h3>
-            <p>Heavy art books, rulebooks, and technical manuals open instantaneously and stay silky smooth at up to 120 frames per second — even on a laptop on battery.</p>
+            <p>Heavy art books, rulebooks, and technical manuals open instantaneously and stay locked up to 120 frames per second — even on a laptop running on battery.</p>
           </div>
           <div class="pillar">
-            <div class="pillar-num">02 / YOURS TO KEEP</div>
+            <div class="pillar-num">02 / Yours to Keep</div>
             <h3>No accounts. No cloud lock-in.</h3>
-            <p>Your PDFs and book folders stay right on your own drive in standard formats. Work offline on a plane, back up however you want, and never lose access to your work.</p>
+            <p>Your PDFs, Markdown chapters, and assets live in ordinary folders on your drive. Work offline on a plane, version in Git, and never lose access to your work.</p>
           </div>
           <div class="pillar">
-            <div class="pillar-num">03 / CALM BY DEFAULT</div>
+            <div class="pillar-num">03 / Calm by Default</div>
             <h3>Your work takes center stage.</h3>
-            <p>Clean, distraction-free workspaces with Darkroom, Light Booth, Sepia, and Night modes so you can read for hours or judge print colors without fighting cluttered menus.</p>
+            <p>Opaque monochrome chrome with zero vibrancy blur and four calibrated viewing booths — Darkroom, Light Booth, Sepia, and Night — built for long sessions.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Final Conversion CTA + Pointer to Gritty Tech Page -->
-    <section class="section" id="start">
+    <!-- Live Craft Design System Preview -->
+    <section class="section" id="craft">
       <div class="container">
-        <div class="cta-banner">
+        <div class="section-head">
           <div>
-            <div class="section-kicker">Try It Free Today</div>
-            <h2 class="section-title">Download in 10 seconds. No signup required.</h2>
+            <div class="section-kicker">Shared Design System · Craft v1.0.0</div>
+            <h2 class="section-title">Calibrated for four lighting rooms.</h2>
+          </div>
+          <p class="section-sub">
+            Flip the booth switch right here — the same WCAG AA-proven surface ladder powers both native desktop apps and this site from a single <span class="mono">tokens.json</span>.
+          </p>
+        </div>
+
+        <div class="booth-panel" data-reveal>
+          <div class="booth-head">
+            <div>
+              <h3>Viewing Booth Switcher</h3>
+              <div class="booth-sub">Monotonic elevation ladder · Zero drift between Blood &amp; CSS</div>
+            </div>
+            <div class="seg-group" role="group" aria-label="Preview Craft viewing booth modes">
+              <button class="seg-btn" type="button" data-set-theme="dark" aria-pressed="true">Darkroom</button>
+              <button class="seg-btn" type="button" data-set-theme="light" aria-pressed="false">Light Booth</button>
+              <button class="seg-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+              <button class="seg-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+            </div>
+          </div>
+          <div class="ladder" aria-label="Active Craft surface tokens">
+            <div class="swatch-tile">
+              <div class="swatch-color" style="background: var(--rf-stage);"></div>
+              <div class="swatch-meta"><span class="swatch-name">stage</span><span class="swatch-hex" data-token-hex="--rf-stage">#0e0e10</span></div>
+            </div>
+            <div class="swatch-tile">
+              <div class="swatch-color" style="background: var(--rf-sidebar);"></div>
+              <div class="swatch-meta"><span class="swatch-name">sidebar</span><span class="swatch-hex" data-token-hex="--rf-sidebar">#161618</span></div>
+            </div>
+            <div class="swatch-tile">
+              <div class="swatch-color" style="background: var(--rf-chrome);"></div>
+              <div class="swatch-meta"><span class="swatch-name">chrome</span><span class="swatch-hex" data-token-hex="--rf-chrome">#1c1c1f</span></div>
+            </div>
+            <div class="swatch-tile">
+              <div class="swatch-color" style="background: var(--rf-control);"></div>
+              <div class="swatch-meta"><span class="swatch-name">control</span><span class="swatch-hex" data-token-hex="--rf-control">#28282d</span></div>
+            </div>
+            <div class="swatch-tile">
+              <div class="swatch-color" style="background: var(--rf-sel-bg);"></div>
+              <div class="swatch-meta"><span class="swatch-name">sel_bg</span><span class="swatch-hex" data-token-hex="--rf-sel-bg">#30323a</span></div>
+            </div>
+          </div>
+          <div class="semantic-row">
+            <div class="sem-group">
+              <span class="sem-ok">● OK · Ready</span>
+              <span class="sem-warn">● WARN · Preflight</span>
+              <span class="sem-err">● ERR · Blocked</span>
+              <span class="sem-info">● INFO · Note</span>
+            </div>
+            <a class="inline-link mono" style="font-size:11.5px;" href="/how-it-works/#design-system">Inspect full token spec →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- More in the Toolkit (Honest Lab Preview) -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">In the Lab</div>
+            <h2 class="section-title">More native tools in progress.</h2>
+          </div>
+          <p class="section-sub">
+            The same zero-bloat engineering discipline applied beyond PDFs and books — shared across one organization and one design system.
+          </p>
+        </div>
+
+        <div class="lab-grid" data-reveal>
+          <article class="lab-item">
+            <div class="lab-top">
+              <h3 class="lab-name">ReallyFastGIS</h3>
+              <span class="status-pill"><span class="status-dot status-dot--info" aria-hidden="true"></span>In Dev</span>
+            </div>
+            <p class="lab-desc">120 Hz native GPU geospatial viewer and crash-safe topological editor with zero GPL or Homebrew dependencies.</p>
+            <div class="lab-stat">60 µs FlatGeobuf mmap open · 6.49M PIP ops/s</div>
+          </article>
+          <article class="lab-item">
+            <div class="lab-top">
+              <h3 class="lab-name">ReallyFastSearch</h3>
+              <span class="status-pill"><span class="status-dot status-dot--info" aria-hidden="true"></span>In Dev</span>
+            </div>
+            <p class="lab-desc">Native AppKit + Rust launcher and local file index designed to replace sluggish desktop search overlays.</p>
+            <div class="lab-stat">~0.5–3 ms tiered search · 20–60 ms warm open</div>
+          </article>
+          <article class="lab-item">
+            <div class="lab-top">
+              <h3 class="lab-name">ReallyFast Feedback</h3>
+              <span class="status-pill"><span class="status-dot" aria-hidden="true"></span>Open SDK · MIT</span>
+            </div>
+            <p class="lab-desc">Privacy-first, anonymous in-app bug report and reply widget built on Cloudflare Workers, D1, and R2.</p>
+            <div class="lab-stat">&lt; 3 KB gzipped web SDK · zero accounts</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section" id="start" style="border-bottom: 1px solid var(--rf-hairline);">
+      <div class="container">
+        <div class="cta-strip" data-reveal>
+          <span class="reg-mark reg-tl" aria-hidden="true"></span>
+          <span class="reg-mark reg-tr" aria-hidden="true"></span>
+          <span class="reg-mark reg-bl" aria-hidden="true"></span>
+          <span class="reg-mark reg-br" aria-hidden="true"></span>
+          <div>
+            <div class="section-kicker">Start in Seconds</div>
+            <h2 class="section-title">No signup. No subscription. Just speed.</h2>
             <p class="cta-copy">
-              Start reading faster with ReallyFastPDF or explore the built-in illustrated sample book inside Really Fast Layout. Curious how it’s engineered? <a class="inline-link" href="/how-it-works/">Read the technical deep-dive →</a>
+              Read your largest PDFs right away with ReallyFastPDF, or explore the built-in illustrated sample book inside Really Fast Layout. Want the engineering details? <a class="inline-link" href="/how-it-works/">Read the technical deep-dive →</a>
             </p>
           </div>
-          <div class="product-ctas">
-            <a class="btn btn-pdf" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
-            <a class="btn btn-layout" href="/layout/">Download Layout Beta →</a>
+          <div class="chapter-ctas">
+            <a class="btn btn-pdf btn-lg" href="https://reallyfastpdf.com/" rel="noopener">Get ReallyFastPDF →</a>
+            <a class="btn btn-layout btn-lg" href="/layout/">Download Layout Beta →</a>
           </div>
         </div>
       </div>
@@ -288,56 +634,37 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div class="footer-meta">Really Fast Software</div>
+      <div class="footer-meta">
+        <span class="brand-mark" aria-hidden="true" style="width:14px;height:14px;">
+          <span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>Really Fast Software</span>
+      </div>
       <div class="footer-links">
         <a href="https://reallyfastpdf.com/" rel="noopener">ReallyFastPDF</a>
         <a href="/layout/">Really Fast Layout</a>
         <a href="/how-it-works/">How It Works</a>
         <a href="/llms.txt">llms.txt</a>
+        <a href="/llms-full.txt">llms-full.txt</a>
         <a href="https://github.com/really-fast-software" rel="noopener">GitHub</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    (function () {
-      const root = document.documentElement;
-      const params = new URLSearchParams(window.location.search);
-      const qTheme = params.get("theme");
-      const valid = ["dark", "light"];
-      const saved = localStorage.getItem("rfs-theme");
-      const initial = valid.includes(qTheme) ? qTheme : (valid.includes(saved) ? saved : "dark");
+  <!-- Full-resolution inspection lightbox -->
+  <div class="lightbox" id="rfs-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <span class="lb-title" id="lb-title">Specimen View</span>
+        <button class="copy-btn" type="button" data-lb-close>Close (Esc)</button>
+      </div>
+      <div class="lb-body">
+        <img class="lb-img" alt="">
+      </div>
+      <div class="lb-foot"><span class="lb-cap"></span></div>
+    </div>
+  </div>
 
-      function applyTheme(mode) {
-        root.setAttribute("data-theme", mode);
-        try { localStorage.setItem("rfs-theme", mode); } catch (_) {}
-        document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-          btn.setAttribute("aria-pressed", btn.getAttribute("data-set-theme") === mode ? "true" : "false");
-        });
-      }
-
-      document.querySelectorAll("[data-set-theme]").forEach((btn) => {
-        btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-set-theme")));
-      });
-
-      const shotImg = document.getElementById("rfl-shot-img");
-      const shotCap = document.getElementById("rfl-shot-cap");
-      document.querySelectorAll("[data-shot]").forEach((tab) => {
-        tab.addEventListener("click", () => {
-          document.querySelectorAll("[data-shot]").forEach((t) => t.setAttribute("aria-selected", "false"));
-          tab.setAttribute("aria-selected", "true");
-          if (shotImg) {
-            shotImg.src = tab.getAttribute("data-shot");
-            shotImg.alt = tab.getAttribute("data-alt") || "";
-          }
-          if (shotCap) {
-            shotCap.textContent = tab.getAttribute("data-cap") || "";
-          }
-        });
-      });
-
-      applyTheme(initial);
-    })();
-  </script>
+  <script src="/site.js" defer></script>
 </body>
 </html>
