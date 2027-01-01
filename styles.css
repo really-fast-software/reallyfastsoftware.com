@@ -3,6 +3,17 @@
  * Zero external fonts, zero blur/vibrancy filters, zero decorative gradients.
  */
 
+/* Native cross-document page transitions (Chromium + Safari 18.2+) */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 140ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 :root {
   --rf-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --rf-container: 1240px;
@@ -53,6 +64,12 @@ body {
 
 body.lb-open {
   overflow: hidden;
+}
+
+a,
+button,
+[role="tab"] {
+  touch-action: manipulation;
 }
 
 a {
@@ -2026,6 +2043,13 @@ button {
 
 /* Reduced Motion — instant final state across the entire site */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
   html {
     scroll-behavior: auto;
   }

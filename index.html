@@ -16,6 +16,7 @@
   <title>Really Fast Software — Instant PDF &amp; Book Publishing Apps</title>
   <meta name="description" content="Open 450-page illustrated PDFs at 147 pp/s, search entire libraries in 0.10 ms, and lay out press-ready books with zero lag, zero accounts, and zero subscriptions.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/rfp-search-dark-800.avif 800w, /assets/rfp-search-dark.avif 1600w" imagesizes="(max-width: 760px) 100vw, 1200px" fetchpriority="high">
   <link rel="canonical" href="https://reallyfastsoftware.com/">
   <link rel="alternate" type="text/markdown" title="LLMs Summary" href="https://reallyfastsoftware.com/llms.txt">
   <link rel="alternate" type="text/markdown" title="LLMs Full Documentation" href="https://reallyfastsoftware.com/llms-full.txt">
@@ -195,42 +196,60 @@
               data-target-index="hero-specimen-index">
               <button class="seg-btn" type="button" role="tab" aria-selected="true"
                 data-label="ReallyFastPDF · Folder Search"
+                data-avif="/assets/rfp-search-dark.avif"
+                data-avif-800="/assets/rfp-search-dark-800.avif"
                 data-webp="/assets/rfp-search-dark.webp"
+                data-webp-800="/assets/rfp-search-dark-800.webp"
                 data-shot="/assets/rfp-search-dark.jpg"
                 data-tone="dark"
                 data-alt="ReallyFastPDF searching 75 NASA Saturn PDFs for Enceladus in 0.0 milliseconds"
                 data-cap="ReallyFastPDF · 75 PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books">PDF Search</button>
               <button class="seg-btn" type="button" role="tab" aria-selected="false"
                 data-label="Really Fast Layout · Direct Edit"
+                data-avif="/assets/rfl-studio-dark.avif"
+                data-avif-800="/assets/rfl-studio-dark-800.avif"
                 data-webp="/assets/rfl-studio-dark.webp"
+                data-webp-800="/assets/rfl-studio-dark-800.webp"
                 data-shot="/assets/rfl-studio-dark.png"
                 data-tone="dark"
                 data-alt="Really Fast Layout inline editing of The Salt Cathedral of Kar-Shul spread"
                 data-cap="Really Fast Layout · Double-click any heading, paragraph, or table right on the spread">Direct Edit</button>
               <button class="seg-btn" type="button" role="tab" aria-selected="false"
                 data-label="Really Fast Layout · Art Wrap"
+                data-avif="/assets/rfl-art-dark.avif"
+                data-avif-800="/assets/rfl-art-dark-800.avif"
                 data-webp="/assets/rfl-art-dark.webp"
+                data-webp-800="/assets/rfl-art-dark-800.webp"
                 data-shot="/assets/rfl-art-dark.png"
                 data-tone="dark"
                 data-alt="Really Fast Layout 8-handle Cyan art frame resize and live contour text wrap"
                 data-cap="Really Fast Layout · Drag 8-handle art frames with live multi-column contour wrap">Art Wrap</button>
               <button class="seg-btn" type="button" role="tab" aria-selected="false"
                 data-label="Really Fast Layout · Ink Map"
+                data-avif="/assets/rfl-print-dark.avif"
+                data-avif-800="/assets/rfl-print-dark-800.avif"
                 data-webp="/assets/rfl-print-dark.webp"
+                data-webp-800="/assets/rfl-print-dark-800.webp"
                 data-shot="/assets/rfl-print-dark.png"
                 data-tone="dark"
                 data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map showing 239.6% peak TAC"
                 data-cap="Really Fast Layout · Live 300-DPI Total Ink Coverage heat map (239.6% / 240% limit)">Ink Map</button>
               <button class="seg-btn" type="button" role="tab" aria-selected="false"
                 data-label="Really Fast Layout · Cover Wrap"
+                data-avif="/assets/rfl-cover-light.avif"
+                data-avif-800="/assets/rfl-cover-light-800.avif"
                 data-webp="/assets/rfl-cover-light.webp"
+                data-webp-800="/assets/rfl-cover-light-800.webp"
                 data-shot="/assets/rfl-cover-light.png"
                 data-tone="light"
                 data-alt="Really Fast Layout paperback cover wrap editor in Light Booth mode"
                 data-cap="Really Fast Layout · Front, spine, and back cover auto-sized to exact page count (Light Booth)">Cover Wrap</button>
               <button class="seg-btn" type="button" role="tab" aria-selected="false"
                 data-label="Really Fast Layout · Context Menu"
+                data-avif="/assets/rfl-context-dark.avif"
+                data-avif-800="/assets/rfl-context-dark-800.avif"
                 data-webp="/assets/rfl-context-dark.webp"
+                data-webp-800="/assets/rfl-context-dark-800.webp"
                 data-shot="/assets/rfl-context-dark.png"
                 data-tone="dark"
                 data-alt="Really Fast Layout right-click contextual actions on a book spread"
@@ -241,13 +260,14 @@
           <div class="stage-viewport">
             <div class="shot-frame" id="hero-specimen-frame" data-shot-tone="dark">
               <picture>
-                <source srcset="/assets/rfp-search-dark.webp" type="image/webp">
+                <source srcset="/assets/rfp-search-dark-800.avif 800w, /assets/rfp-search-dark.avif 1600w" sizes="(max-width: 760px) 100vw, 1200px" type="image/avif">
+                <source srcset="/assets/rfp-search-dark-800.webp 800w, /assets/rfp-search-dark.webp 1600w" sizes="(max-width: 760px) 100vw, 1200px" type="image/webp">
                 <img id="hero-specimen-img"
                   src="/assets/rfp-search-dark.jpg"
                   alt="ReallyFastPDF searching 75 NASA Saturn PDFs for Enceladus in 0.0 milliseconds"
                   data-lightbox-label="ReallyFastPDF · Folder Search"
                   data-lightbox-cap="ReallyFastPDF · 75 PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books"
-                  width="1600" height="1078" fetchpriority="high">
+                  width="1600" height="1078" decoding="sync" fetchpriority="high">
               </picture>
               <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect screenshot at full size">Inspect ↗</button>
             </div>
@@ -306,12 +326,13 @@
           <div class="chapter-media" data-reveal>
             <div class="shot-frame" data-shot-tone="dark">
               <picture>
-                <source srcset="/assets/rfp-search-dark.webp" type="image/webp">
+                <source srcset="/assets/rfp-search-dark-800.avif 800w, /assets/rfp-search-dark.avif 1600w" sizes="(max-width: 1020px) 100vw, 680px" type="image/avif">
+                <source srcset="/assets/rfp-search-dark-800.webp 800w, /assets/rfp-search-dark.webp 1600w" sizes="(max-width: 1020px) 100vw, 680px" type="image/webp">
                 <img src="/assets/rfp-search-dark.jpg"
                   alt="ReallyFastPDF live multi-PDF folder search across 75 illustrated books"
                   data-lightbox-label="ReallyFastPDF · Folder Search"
                   data-lightbox-cap="Live folder search across 75 NASA Saturn PDFs (6,980 pages)"
-                  width="1600" height="1078" loading="lazy">
+                  width="1600" height="1078" loading="lazy" decoding="async">
               </picture>
               <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect ReallyFastPDF screenshot">Inspect ↗</button>
             </div>
@@ -389,28 +410,40 @@
                   data-target-frame="rfl-shot-frame">
                   <button class="seg-btn" type="button" role="tab" aria-selected="true"
                     data-label="Really Fast Layout · Art Handles"
+                    data-avif="/assets/rfl-art-dark.avif"
+                    data-avif-800="/assets/rfl-art-dark-800.avif"
                     data-webp="/assets/rfl-art-dark.webp"
+                    data-webp-800="/assets/rfl-art-dark-800.webp"
                     data-shot="/assets/rfl-art-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout 8-handle Cyan art frame resize with contour text wrap on an illustrated bestiary spread"
                     data-cap="8-handle art frame drag &amp; resize with live alpha-contour wrap">Art Wrap</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Direct Edit"
+                    data-avif="/assets/rfl-studio-dark.avif"
+                    data-avif-800="/assets/rfl-studio-dark-800.avif"
                     data-webp="/assets/rfl-studio-dark.webp"
+                    data-webp-800="/assets/rfl-studio-dark-800.webp"
                     data-shot="/assets/rfl-studio-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout direct inline editing on a book spread"
                     data-cap="Double-click any heading or paragraph to edit inline with ⌘Z undo">Direct Edit</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Print Proofing"
+                    data-avif="/assets/rfl-print-dark.avif"
+                    data-avif-800="/assets/rfl-print-dark-800.avif"
                     data-webp="/assets/rfl-print-dark.webp"
+                    data-webp-800="/assets/rfl-print-dark-800.webp"
                     data-shot="/assets/rfl-print-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map"
                     data-cap="Catch over-inked pages (239.6% / 240% TAC) before going to press">Ink Map</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Cover Wrap"
+                    data-avif="/assets/rfl-cover-light.avif"
+                    data-avif-800="/assets/rfl-cover-light-800.avif"
                     data-webp="/assets/rfl-cover-light.webp"
+                    data-webp-800="/assets/rfl-cover-light-800.webp"
                     data-shot="/assets/rfl-cover-light.png"
                     data-tone="light"
                     data-alt="Really Fast Layout paperback cover wrap editor"
@@ -420,13 +453,14 @@
               <div class="stage-viewport">
                 <div class="shot-frame" id="rfl-shot-frame" data-shot-tone="dark">
                   <picture>
-                    <source srcset="/assets/rfl-art-dark.webp" type="image/webp">
+                    <source srcset="/assets/rfl-art-dark-800.avif 800w, /assets/rfl-art-dark.avif 1440w" sizes="(max-width: 1020px) 100vw, 680px" type="image/avif">
+                    <source srcset="/assets/rfl-art-dark-800.webp 800w, /assets/rfl-art-dark.webp 1440w" sizes="(max-width: 1020px) 100vw, 680px" type="image/webp">
                     <img id="rfl-shot-img"
                       src="/assets/rfl-art-dark.png"
                       alt="Really Fast Layout 8-handle Cyan art frame resize with contour text wrap on an illustrated bestiary spread"
                       data-lightbox-label="Really Fast Layout · Art Handles"
                       data-lightbox-cap="8-handle art frame drag &amp; resize with live alpha-contour wrap"
-                      width="1440" height="900" loading="lazy">
+                      width="1440" height="900" loading="lazy" decoding="async">
                   </picture>
                   <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect Really Fast Layout screenshot">Inspect ↗</button>
                 </div>
@@ -665,6 +699,15 @@
     </div>
   </div>
 
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "source": "list",
+      "urls": ["/layout/", "/how-it-works/"],
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
   <script src="/site.js" defer></script>
 </body>
 </html>

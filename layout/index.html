@@ -16,6 +16,7 @@
   <title>Really Fast Layout — macOS Beta Download</title>
   <meta name="description" content="Download Really Fast Layout for macOS (Apple Silicon): direct-manipulation WYSIWYG book &amp; TTRPG layout studio with live CMYK soft-proofing, dynamic cover wraps, and 6-channel export.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/rfl-studio-dark-800.avif 800w, /assets/rfl-studio-dark.avif 1440w" imagesizes="(max-width: 1020px) 100vw, 820px" fetchpriority="high">
   <link rel="canonical" href="https://reallyfastsoftware.com/layout/">
   <link rel="alternate" type="text/markdown" title="LLMs Summary" href="https://reallyfastsoftware.com/llms.txt">
   <meta property="og:type" content="website">
@@ -130,35 +131,50 @@
                   data-target-frame="rfl-dl-frame">
                   <button class="seg-btn" type="button" role="tab" aria-selected="true"
                     data-label="Really Fast Layout · Direct Edit"
+                    data-avif="/assets/rfl-studio-dark.avif"
+                    data-avif-800="/assets/rfl-studio-dark-800.avif"
                     data-webp="/assets/rfl-studio-dark.webp"
+                    data-webp-800="/assets/rfl-studio-dark-800.webp"
                     data-shot="/assets/rfl-studio-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout direct inline WYSIWYG editing"
                     data-cap="Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow">Direct Edit</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Art Handles"
+                    data-avif="/assets/rfl-art-dark.avif"
+                    data-avif-800="/assets/rfl-art-dark-800.avif"
                     data-webp="/assets/rfl-art-dark.webp"
+                    data-webp-800="/assets/rfl-art-dark-800.webp"
                     data-shot="/assets/rfl-art-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout 8-handle Cyan art frame resize and text wrap"
                     data-cap="Art Frames · 8-handle drag &amp; resize with live text wrap modes">Art Handles</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Context Menu"
+                    data-avif="/assets/rfl-context-dark.avif"
+                    data-avif-800="/assets/rfl-context-dark-800.avif"
                     data-webp="/assets/rfl-context-dark.webp"
+                    data-webp-800="/assets/rfl-context-dark-800.webp"
                     data-shot="/assets/rfl-context-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout right-click context menu on a book spread"
                     data-cap="Right-Click Menu · Context actions on text, art, tables &amp; covers">Context Menu</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Ink Map"
+                    data-avif="/assets/rfl-print-dark.avif"
+                    data-avif-800="/assets/rfl-print-dark-800.avif"
                     data-webp="/assets/rfl-print-dark.webp"
+                    data-webp-800="/assets/rfl-print-dark-800.webp"
                     data-shot="/assets/rfl-print-dark.png"
                     data-tone="dark"
                     data-alt="Really Fast Layout Print Prep Total Ink Coverage heat map"
                     data-cap="Print Proofing · Catch over-inked pages (239.6% / 240% TAC) before press">Ink Map</button>
                   <button class="seg-btn" type="button" role="tab" aria-selected="false"
                     data-label="Really Fast Layout · Cover Wrap"
+                    data-avif="/assets/rfl-cover-light.avif"
+                    data-avif-800="/assets/rfl-cover-light-800.avif"
                     data-webp="/assets/rfl-cover-light.webp"
+                    data-webp-800="/assets/rfl-cover-light-800.webp"
                     data-shot="/assets/rfl-cover-light.png"
                     data-tone="light"
                     data-alt="Really Fast Layout paperback cover wrap editor"
@@ -169,13 +185,14 @@
               <div class="stage-viewport">
                 <div class="shot-frame" id="rfl-dl-frame" data-shot-tone="dark">
                   <picture>
-                    <source srcset="/assets/rfl-studio-dark.webp" type="image/webp">
+                    <source srcset="/assets/rfl-studio-dark-800.avif 800w, /assets/rfl-studio-dark.avif 1440w" sizes="(max-width: 1020px) 100vw, 820px" type="image/avif">
+                    <source srcset="/assets/rfl-studio-dark-800.webp 800w, /assets/rfl-studio-dark.webp 1440w" sizes="(max-width: 1020px) 100vw, 820px" type="image/webp">
                     <img id="rfl-dl-img"
                       src="/assets/rfl-studio-dark.png"
                       alt="Really Fast Layout direct inline WYSIWYG editing"
                       data-lightbox-label="Really Fast Layout · Direct Edit"
                       data-lightbox-cap="Direct Edit · Inline formatting bar (B / I / Code / H1–H3) &amp; instant reflow"
-                      width="1440" height="900" fetchpriority="high">
+                      width="1440" height="900" decoding="sync" fetchpriority="high">
                   </picture>
                   <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect screenshot at full size">Inspect ↗</button>
                 </div>
@@ -304,6 +321,15 @@
     </div>
   </div>
 
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "source": "list",
+      "urls": ["/", "/how-it-works/"],
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
   <script src="/site.js" defer></script>
 </body>
 </html>

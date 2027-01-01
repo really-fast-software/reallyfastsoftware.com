@@ -7,6 +7,8 @@
   const reducedMotionQuery = window.matchMedia
     ? window.matchMedia("(prefers-reduced-motion: reduce)")
     : { matches: false };
+  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+  const saveData = Boolean(conn && conn.saveData);
 
   function updateTokenReadouts() {
     const cs = getComputedStyle(root);
@@ -40,7 +42,6 @@
     });
   });
 
-  // Sync pressed state + token hex readouts with the synchronous <head> theme init.
   applyTheme(root.getAttribute("data-theme") || "dark", false);
 
   // Mobile navigation sheet
@@ -68,15 +69,69 @@
     });
   }
 
-  // Accessible tablist screenshot switchers (supports <picture> + keyboard arrows)
-  const preloaded = new Set();
-  function preloadSrc(url) {
-    if (!url || preloaded.has(url)) return;
-    preloaded.add(url);
-    const img = new Image();
-    img.src = url;
+  // Fallback internal-link prefetch on hover/focus for browsers without Speculation Rules
+  const supportsSpecRules =
+    HTMLScriptElement &&
+    HTMLScriptElement.supports &&
+    HTMLScriptElement.supports("speculationrules");
+  if (!supportsSpecRules && !saveData) {
+    const prefetchedDocs = new Set();
+    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+      const href = link.getAttribute("href");
+      if (!href || href.startsWith("//") || href.endsWith(".txt") || href.endsWith(".json") || href.endsWith(".sh")) return;
+      const clean = href.split("#")[0];
+      if (!clean || clean === location.pathname) return;
+      const warmDoc = () => {
+        if (prefetchedDocs.has(clean)) return;
+        prefetchedDocs.add(clean);
+        const l = document.createElement("link");
+        l.rel = "prefetch";
+        l.as = "document";
+        l.href = clean;
+        document.head.appendChild(l);
+      };
+      link.addEventListener("pointerenter", warmDoc, { once: true, passive: true });
+      link.addEventListener("focus", warmDoc, { once: true });
+    });
   }
 
+  // Detect best supported raster format for hover-warming tabs
+  const preferMobile = window.innerWidth <= 760 && (window.devicePixelRatio || 1) <= 2.5;
+  function pickTabSrc(tab, useAvif) {
+    const avif = tab.getAttribute(preferMobile ? "data-avif-800" : "data-avif") || tab.getAttribute("data-avif");
+    const webp = tab.getAttribute(preferMobile ? "data-webp-800" : "data-webp") || tab.getAttribute("data-webp");
+    if (useAvif && avif) return avif;
+    return webp || tab.getAttribute("data-shot") || "";
+  }
+
+  let canAvif = true;
+  const warmed = new Set();
+  function warmTab(tab) {
+    if (saveData) return;
+    const url = pickTabSrc(tab, canAvif);
+    if (!url || warmed.has(url)) return;
+    warmed.add(url);
+    const img = new Image();
+    img.src = url;
+    if (img.decode) {
+      img.decode().catch(() => {
+        // Fallback once if AVIF decode fails in an older browser
+        if (canAvif && url.includes(".avif")) {
+          canAvif = false;
+          const fb = pickTabSrc(tab, false);
+          if (fb && !warmed.has(fb)) {
+            warmed.add(fb);
+            const i2 = new Image();
+            i2.src = fb;
+            if (i2.decode) i2.decode().catch(() => {});
+          }
+        }
+      });
+    }
+  }
+
+  // Accessible tablist screenshot switchers (AVIF/WebP responsive + decode-ready swap)
+  let swapToken = 0;
   function applyTabShot(tablist, tab) {
     const targetId = tablist.getAttribute("data-target-img");
     const capId = tablist.getAttribute("data-target-cap");
@@ -99,26 +154,58 @@
       }
     });
 
+    const avif = tab.getAttribute("data-avif");
+    const avif800 = tab.getAttribute("data-avif-800");
     const webp = tab.getAttribute("data-webp");
+    const webp800 = tab.getAttribute("data-webp-800");
     const fallback = tab.getAttribute("data-shot");
     const alt = tab.getAttribute("data-alt") || "";
     const caption = tab.getAttribute("data-cap") || "";
     const tone = tab.getAttribute("data-tone") || "dark";
     const label = tab.getAttribute("data-label") || tab.textContent.trim();
 
-    if (img) {
+    if (cap) cap.textContent = caption;
+    if (frame) frame.setAttribute("data-shot-tone", tone);
+    if (!img) return;
+
+    const token = ++swapToken;
+    const commit = () => {
+      if (token !== swapToken) return;
       const picture = img.closest("picture");
       if (picture) {
-        const source = picture.querySelector("source[type='image/webp']");
-        if (source && webp) source.setAttribute("srcset", webp);
+        const avifSrc = picture.querySelector("source[type='image/avif']");
+        if (avifSrc && avif) {
+          avifSrc.setAttribute("srcset", avif800 ? `${avif800} 800w, ${avif} 1440w` : avif);
+        }
+        const webpSrc = picture.querySelector("source[type='image/webp']");
+        if (webpSrc && webp) {
+          webpSrc.setAttribute("srcset", webp800 ? `${webp800} 800w, ${webp} 1440w` : webp);
+        }
       }
       if (fallback) img.setAttribute("src", fallback);
       img.setAttribute("alt", alt);
       img.setAttribute("data-lightbox-label", label);
       img.setAttribute("data-lightbox-cap", caption);
+    };
+
+    // Pre-decode target image when possible so the swap is atomic and flicker-free
+    const probeUrl = pickTabSrc(tab, canAvif);
+    if (probeUrl && warmed.has(probeUrl)) {
+      commit();
+    } else if (probeUrl) {
+      const probe = new Image();
+      probe.src = probeUrl;
+      if (probe.decode) {
+        probe.decode().then(() => {
+          warmed.add(probeUrl);
+          commit();
+        }).catch(commit);
+      } else {
+        commit();
+      }
+    } else {
+      commit();
     }
-    if (cap) cap.textContent = caption;
-    if (frame) frame.setAttribute("data-shot-tone", tone);
   }
 
   document.querySelectorAll("[data-shot-tablist]").forEach((tablist) => {
@@ -127,6 +214,8 @@
       const isSelected = tab.getAttribute("aria-selected") === "true";
       tab.tabIndex = isSelected ? 0 : -1;
 
+      tab.addEventListener("pointerenter", () => warmTab(tab), { passive: true });
+      tab.addEventListener("focus", () => warmTab(tab));
       tab.addEventListener("click", () => applyTabShot(tablist, tab));
       tab.addEventListener("keydown", (e) => {
         let nextIdx = idx;
@@ -140,16 +229,6 @@
         applyTabShot(tablist, tabs[nextIdx]);
       });
     });
-
-    // Warm adjacent screenshots once idle for 0 ms switching
-    const warm = () => {
-      tabs.forEach((t) => preloadSrc(t.getAttribute("data-webp") || t.getAttribute("data-shot")));
-    };
-    if ("requestIdleCallback" in window) {
-      window.requestIdleCallback(warm, { timeout: 1500 });
-    } else {
-      setTimeout(warm, 600);
-    }
   });
 
   // High-resolution screenshot lightbox (loupe)
