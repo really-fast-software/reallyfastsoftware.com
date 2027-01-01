@@ -17,19 +17,27 @@ The flagship suite consists of two applications:
 
 ## Product 1: ReallyFastPDF
 
-- **Website & Downloads:** https://reallyfastpdf.com/
+- **Website & Downloads:** https://reallyfastsoftware.com/pdf/
+- **Privacy Policy:** https://reallyfastsoftware.com/pdf/privacy/
+- **Support:** https://reallyfastsoftware.com/pdf/support/
+- **Latest Version:** `v0.5.28` (Build 340, MIT)
 - **Releases:** https://github.com/seconds-0/reallyfastpdf-releases
-- **Platforms:** macOS, Windows, iOS, Android, Chrome
+- **Platforms:** macOS, Windows, iOS, Android, Chrome, Web SDK (~3 MB Wasm)
 - **Status:** Shipping
+- **One-Line Terminal Install (macOS arm64):**
+  ```sh
+  curl -fsSL https://reallyfastsoftware.com/pdf/install.sh | sh
+  ```
 
 ### Key Capabilities
-- Opens 450+ page illustrated PDFs instantaneously with 120 Hz GPU tile rendering.
-- **Multi-PDF Folder Search:** Live full-text search across entire folders of dozens of massive books with instant hit highlighting.
-- **Smart Copy:** Extracts clean paragraphs and tables from multi-column layouts without broken line breaks.
-- **Inline Editing & Safe Saves:** Fill forms, annotate, sign, reorder pages, extract OCR text layers, and write atomically so source files are never corrupted.
+- Opens 450-page illustrated PDFs at **147 pp/s** (47× Chrome PDFium, 12× Apple Preview) with 120 Hz GPU tile rendering.
+- **Multi-PDF Folder Search:** Live full-text search across 75+ massive books (`0.10 ms` warm full-book search).
+- **Smart Copy:** Extracts clean paragraphs, RTL Persian/Urdu text, and structured tables (89.7% ICDAR 2013 recall).
+- **Inline Editing & Safe Saves:** Fill forms, annotate, sign, reorder pages, OCR, AES-256 R=6 encryption, zero-leak true redaction, and atomic saves.
+- **Agent CLI & MCP:** 15-tool Pure-Blood `rfp` CLI & MCP server for visual coordinate grids, layout inspection, PDF/form creation, encryption, and redaction.
 
 ### Internals
-- Self-contained 20-package Pure-Blood PDF stack (zero PDFium, zero MuPDF, zero poppler).
+- Self-contained 22-package Pure-Blood PDF stack (zero PDFium, zero MuPDF, zero poppler).
 - Native decoders for JPEG, JPEG2000 (JPX), JBIG2, CCITT, Flate/LZW, ICC/CMYK color management, transparency groups, blend modes, and TrueType/CFF/CID fonts.
 
 ---

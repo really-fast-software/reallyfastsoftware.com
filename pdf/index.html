@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var v = ["dark", "light", "sepia", "night"];
+      var q = new URLSearchParams(location.search).get("theme");
+      var s = null;
+      try { s = localStorage.getItem("rfs-theme"); } catch (_) {}
+      var t = v.indexOf(q) !== -1 ? q : (v.indexOf(s) !== -1 ? s : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <title>ReallyFastPDF — Instant PDF Viewer, Editor &amp; SDK</title>
+  <meta name="description" content="Open 450-page illustrated PDFs at 147 pp/s, search entire folders in 0.10 ms, copy clean multi-column tables, and edit, sign, OCR, and redact locally with zero subscriptions.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" as="image" type="image/avif" imagesrcset="/assets/rfp-search-dark-800.avif 800w, /assets/rfp-search-dark.avif 1600w" imagesizes="(max-width: 1020px) 100vw, 820px" fetchpriority="high">
+  <link rel="canonical" href="https://reallyfastsoftware.com/pdf/">
+  <link rel="alternate" type="text/markdown" title="LLMs Summary" href="https://reallyfastsoftware.com/llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Really Fast Software">
+  <meta property="og:title" content="ReallyFastPDF — Instant PDF Viewer, Editor &amp; SDK">
+  <meta property="og:description" content="147 pp/s rendering, 0.10 ms full-book search, Smart Copy, forms, OCR, AES-256 encryption, and 15-tool MCP agent CLI across macOS, Windows, Android, iOS, and Chrome.">
+  <meta property="og:url" content="https://reallyfastsoftware.com/pdf/">
+  <meta property="og:image" content="https://reallyfastsoftware.com/assets/rfp-search-dark.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "ReallyFastPDF",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "macOS 15+ (Apple Silicon), Windows x64, Android ARM64, iOS, Chrome",
+    "softwareVersion": "0.5.28",
+    "url": "https://reallyfastsoftware.com/pdf/",
+    "downloadUrl": "https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-0.5.28-mac-arm64.dmg",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/" aria-label="Really Fast Software home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="m1"></span><span class="m2"></span>
+          <span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>Really Fast Software</span>
+      </a>
+
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Suite</a>
+        <a class="nav-link" href="/pdf/" aria-current="page">PDF</a>
+        <a class="nav-link" href="/layout/">Layout</a>
+        <a class="nav-link" href="/how-it-works/">How It Works</a>
+      </nav>
+
+      <div class="topbar-right">
+        <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+          <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+          <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+          <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+        </div>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="/">Suite</a>
+      <a href="/pdf/">ReallyFastPDF</a>
+      <a href="/layout/">Really Fast Layout</a>
+      <a href="/how-it-works/">How It Works</a>
+      <a href="/pdf/privacy/">PDF Privacy Policy</a>
+      <a href="/pdf/support/">PDF Support</a>
+      <a href="/llms.txt">llms.txt</a>
+    </nav>
+    <div class="mobile-menu-themes">
+      <span class="mobile-menu-label">Craft Viewing Booth</span>
+      <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+        <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom: clamp(28px, 4vw, 48px);">
+      <div class="container">
+        <div class="meta-strip">
+          <div class="meta-strip-group">
+            <span class="pdf-badge" aria-hidden="true" style="width:18px;height:18px;">
+              <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M9.4 1.5 3.6 9h4.1l-1.1 5.5L12.4 7H8.3l1.1-5.5z"/>
+              </svg>
+            </span>
+            <span style="color:var(--rf-pdf-accent-ink);">ReallyFastPDF · v0.5.28 · MIT</span>
+          </div>
+          <div class="meta-strip-group">
+            <span>Build 340 · Jan 1, 2027</span>
+            <span>macOS · Windows · Android · iOS · Chrome</span>
+          </div>
+        </div>
+
+        <h1 class="hero-display hero-display--compact">ReallyFastPDF</h1>
+        <p class="hero-lead" style="margin-top: 16px;">
+          Open 450-page illustrated PDFs in a blink, search entire reference libraries as you type, extract clean multi-column tables, and edit, sign, OCR, encrypt, and truly redact — 100% locally with zero accounts or subscriptions.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(28px, 4vw, 48px);">
+      <div class="container">
+        <div class="dl-layout">
+          <div class="main-col">
+            <div class="stage-wrap" data-shot-stage>
+              <span class="reg-mark reg-tl" aria-hidden="true"></span>
+              <span class="reg-mark reg-tr" aria-hidden="true"></span>
+              <span class="reg-mark reg-bl" aria-hidden="true"></span>
+              <span class="reg-mark reg-br" aria-hidden="true"></span>
+
+              <div class="stage-top">
+                <div class="stage-title-row">
+                  <span class="stage-kicker">Folder Search · Live Capture</span>
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--rf-ink3);">75 PDFs · 6,980 pages · 0.0 ms</span>
+              </div>
+
+              <div class="stage-viewport">
+                <div class="shot-frame" data-shot-tone="dark">
+                  <picture>
+                    <source srcset="/assets/rfp-search-dark-800.avif 800w, /assets/rfp-search-dark.avif 1600w" sizes="(max-width: 1020px) 100vw, 820px" type="image/avif">
+                    <source srcset="/assets/rfp-search-dark-800.webp 800w, /assets/rfp-search-dark.webp 1600w" sizes="(max-width: 1020px) 100vw, 820px" type="image/webp">
+                    <img src="/assets/rfp-search-dark.jpg"
+                      alt="ReallyFastPDF live multi-PDF folder search across 75 NASA Saturn PDFs for Enceladus"
+                      data-lightbox-label="ReallyFastPDF · Folder Search"
+                      data-lightbox-cap="75 NASA Saturn PDFs (6,980 pages) indexed locally — 122 hits for “Enceladus” across 6 books"
+                      width="1600" height="1078" decoding="sync" fetchpriority="high">
+                  </picture>
+                  <button class="shot-zoom-btn" type="button" data-lb-open aria-label="Inspect screenshot at full size">Inspect ↗</button>
+                </div>
+              </div>
+
+              <div class="stage-foot">
+                <span class="shot-cap">Unretouched macOS Metal capture · 122 hits across 6 PDFs in 0.0 ms</span>
+              </div>
+            </div>
+
+            <div class="bench-panel chapter--pdf" style="--chapter-accent:var(--rf-pdf-accent-fill);--chapter-ink:var(--rf-pdf-accent-ink);" aria-label="450-page CMYK PDF render speed comparison">
+              <div class="bench-head">
+                <span class="bench-title">450-Page CMYK Book Render (101 MB · 144 dpi)</span>
+                <span class="bench-meta">M4 Pro · Higher is faster</span>
+              </div>
+              <div class="bench-row bench-row--hero">
+                <span class="bench-name">ReallyFastPDF</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 100%;"></div></div>
+                <span class="bench-val">147 pp/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Apple Preview</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 8.5%;"></div></div>
+                <span class="bench-val">12.5 pp/s</span>
+              </div>
+              <div class="bench-row">
+                <span class="bench-name">Chrome PDFium</span>
+                <div class="bench-track"><div class="bench-fill" style="--bar-pct: 2.1%;"></div></div>
+                <span class="bench-val">3.1 pp/s</span>
+              </div>
+            </div>
+
+            <div class="feat-grid">
+              <div class="feat">
+                <div class="feat-k" style="color:var(--rf-pdf-accent-ink);">Search &amp; Reading</div>
+                <h2>Live Multi-PDF Folder Search</h2>
+                <p>Index entire folders of heavy illustrated books once and search every page as you type. Warm full-book search finishes in <span class="mono">0.10 ms</span> — 72× faster than Apple Preview.</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k" style="color:var(--rf-pdf-accent-ink);">Smart Copy</div>
+                <h2>Clean Multi-Column &amp; Table Extraction</h2>
+                <p>Copy clean paragraphs, RTL Persian/Urdu text, and structured tables out of complex rulebooks and research papers without mangled line breaks (89.7% ICDAR 2013 recall).</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k" style="color:var(--rf-pdf-accent-ink);">Edit, Sign &amp; Protect</div>
+                <h2>Forms, Markup, OCR &amp; True Redaction</h2>
+                <p>Fill AcroForms, highlight, sign, reorder pages, run OCR, encrypt with AES-256 R=6, and permanently redact sensitive regions with atomic staged saves.</p>
+              </div>
+              <div class="feat">
+                <div class="feat-k" style="color:var(--rf-pdf-accent-ink);">CLI, MCP &amp; SDKs</div>
+                <h2>15-Tool Agent Server &amp; Embeddable Engines</h2>
+                <p>Drive PDF creation, coordinate grids, layout inspection, encryption, and redaction over the <span class="mono">rfp</span> CLI/MCP server — or embed the ~3 MB Wasm, Pure-Blood, or C ABI SDK.</p>
+              </div>
+            </div>
+
+            <div class="dl-card" style="margin-top:16px;">
+              <div class="dl-head">
+                <span class="dl-plat">SDKs, Source &amp; Policies</span>
+                <span class="dl-meta">MIT Licensed</span>
+              </div>
+              <ul class="spec-list" style="margin-bottom:0;">
+                <li><span class="spec-key">Web SDK</span><span><a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf/tree/main/sdk/web" rel="noopener">@reallyfastpdf/web</a> — ~3.0 MB Pure-Blood Wasm <span class="mono">&lt;reallyfast-pdf&gt;</span> component.</span></li>
+                <li><span class="spec-key">Pure-Blood SDK</span><span><a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf/tree/main/blood/rfp_sdk" rel="noopener">blood/rfp_sdk</a> — native 22-package engine API.</span></li>
+                <li><span class="spec-key">C ABI SDK</span><span><a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf/tree/main/sdk/c" rel="noopener">sdk/c</a> — <span class="mono">librfp_blood.a</span> + <span class="mono">reallyfastpdf.h</span>.</span></li>
+                <li><span class="spec-key">Docs &amp; Legal</span><span><a class="inline-link" href="/how-it-works/#pdf-engine">Engine Internals</a> · <a class="inline-link" href="/pdf/privacy/">Privacy Policy</a> · <a class="inline-link" href="/pdf/support/">Support</a> · <a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf" rel="noopener">Source</a></span></li>
+              </ul>
+            </div>
+          </div>
+
+          <aside class="dl-rail" aria-label="Download ReallyFastPDF">
+            <div class="section-head" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;gap:8px;">
+              <span class="section-kicker" style="color:var(--rf-pdf-accent-ink);margin:0;">Download</span>
+              <span class="mono" style="font-size:11px;color:var(--rf-ink3);">v0.5.28</span>
+            </div>
+
+            <div class="dl-card" style="border-color:var(--rf-pdf-accent-border);">
+              <div class="dl-head">
+                <span class="dl-plat">macOS (Apple Silicon)</span>
+                <span class="dl-meta">Notarized · macOS 15+</span>
+              </div>
+              <a class="btn btn-pdf btn-full" href="https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-0.5.28-mac-arm64.dmg" rel="noopener">
+                <span>Download .dmg</span>
+                <span class="btn-sub">4.2 MB</span>
+              </a>
+
+              <div class="cmd-block">
+                <div class="cmd-label">Homebrew</div>
+                <div class="cmd-surface">
+                  <code id="cmd-brew">brew install --cask reallyfastpdf</code>
+                  <div class="cmd-surface-foot">
+                    <span class="cmd-status" id="cmd-brew-status" aria-live="polite">Official cask</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-brew" data-copy-status="cmd-brew-status">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cmd-block">
+                <div class="cmd-label">Terminal Installer (SHA-256 verified)</div>
+                <div class="cmd-surface">
+                  <code id="cmd-pdf-sh">curl -fsSL https://reallyfastsoftware.com/pdf/install.sh | sh</code>
+                  <div class="cmd-surface-foot">
+                    <span class="cmd-status" id="cmd-pdf-sh-status" aria-live="polite">ZIP: 3.9 MB</span>
+                    <button class="copy-btn" type="button" data-copy="cmd-pdf-sh" data-copy-status="cmd-pdf-sh-status">Copy</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sha-box">
+                <span>DMG SHA-256</span>
+                <span class="sha-digest">56d69a028c1cb424cfcc253d04126f419e07f25cbf4c1260675406505db215d2</span>
+              </div>
+            </div>
+
+            <div class="dl-card">
+              <div class="dl-head">
+                <span class="dl-plat">Other Platforms</span>
+                <span class="dl-meta">v0.5.28</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <a class="btn btn-ghost btn-full" href="https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-0.5.28-win-x64.exe" rel="noopener">
+                  <span>Windows x64 (.exe)</span>
+                  <span class="btn-sub">8.7 MB</span>
+                </a>
+                <a class="btn btn-ghost btn-full" href="https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-0.5.28-win-x64.zip" rel="noopener">
+                  <span>Windows Portable (.zip)</span>
+                  <span class="btn-sub">4.0 MB</span>
+                </a>
+                <a class="btn btn-ghost btn-full" href="https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-0.5.28-android-arm64.apk" rel="noopener">
+                  <span>Android ARM64 (.apk)</span>
+                  <span class="btn-sub">10.5 MB</span>
+                </a>
+                <a class="btn btn-ghost btn-full" href="https://github.com/seconds-0/reallyfastpdf-releases/releases/download/v0.5.28/ReallyFastPDF-chrome-ext.zip" rel="noopener">
+                  <span>Chrome Extension (.zip)</span>
+                  <span class="btn-sub">Wasm</span>
+                </a>
+              </div>
+              <div class="sha-links" style="margin-top:12px;font:400 11px/1.4 var(--rf-font-mono);">
+                <a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf-releases/releases" rel="noopener">All Releases</a>
+                <a class="inline-link" href="https://raw.githubusercontent.com/seconds-0/reallyfastpdf-releases/main/mac-v2-latest.json" rel="noopener">macOS JSON</a>
+                <a class="inline-link" href="https://raw.githubusercontent.com/seconds-0/reallyfastpdf-releases/main/win-latest.json" rel="noopener">Win JSON</a>
+                <a class="inline-link" href="https://raw.githubusercontent.com/seconds-0/reallyfastpdf-releases/main/android-latest.json" rel="noopener">Android JSON</a>
+              </div>
+            </div>
+
+            <div class="dl-card">
+              <div class="dl-head">
+                <span class="dl-plat">What’s new in v0.5.28</span>
+                <span class="dl-meta">Jan 1, 2027</span>
+              </div>
+              <p style="margin:0;font-size:13px;line-height:1.55;color:var(--rf-ink2);">
+                Smart Copy Table recall jumped from <strong>25.9% → 89.7%</strong> (ICDAR 2013), Persian ZWNJ &amp; Urdu Nastaliq RTL extraction fixes, plus the Pure-Blood <span class="mono">rfp</span> Agent CLI &amp; 15-tool MCP server (coordinate grids, <span class="mono">freeRects</span> layout inspection, scratch PDF/form creation, image placement, OCG layers, AES-256 R=6 encryption, and zero-leak true redaction).
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="brand-mark" aria-hidden="true" style="width:14px;height:14px;">
+          <span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>ReallyFastPDF v0.5.28 · Really Fast Software</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Suite</a>
+        <a href="/layout/">Really Fast Layout</a>
+        <a href="/how-it-works/">How It Works</a>
+        <a href="/pdf/privacy/">Privacy</a>
+        <a href="/pdf/support/">Support</a>
+        <a href="https://github.com/really-fast-software" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-resolution inspection lightbox -->
+  <div class="lightbox" id="rfs-lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" hidden>
+    <div class="lb-dialog">
+      <div class="lb-head">
+        <span class="lb-title" id="lb-title">Specimen View</span>
+        <button class="copy-btn" type="button" data-lb-close>Close (Esc)</button>
+      </div>
+      <div class="lb-body">
+        <img class="lb-img" alt="">
+      </div>
+      <div class="lb-foot"><span class="lb-cap"></span></div>
+    </div>
+  </div>
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "source": "list",
+      "urls": ["/", "/layout/", "/how-it-works/"],
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <script src="/site.js" defer></script>
+</body>
+</html>

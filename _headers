@@ -12,6 +12,19 @@
 /layout/
   Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
 
+/pdf/
+  Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
+
+/pdf/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
+
+/pdf/support/
+  Cache-Control: public, max-age=0, must-revalidate, stale-while-revalidate=86400
+
+/pdf/install.sh
+  Content-Type: text/x-shellscript; charset=utf-8
+  Cache-Control: public, max-age=60
+
 /assets/*.avif
   Cache-Control: public, max-age=31536000, immutable
 

@@ -4,17 +4,18 @@
 
 ## Core Pages
 
-- [Home (Consumer Overview)](https://reallyfastsoftware.com/): Product overview, benefits, and download links for ReallyFastPDF and Really Fast Layout.
-- [How It Works (Technical Architecture)](https://reallyfastsoftware.com/how-it-works/): Gritty internals — Pure-Blood native compilation, 120 Hz Metal compositing, 20-package PDF stack, ICC CMYK prepress pipeline, 6-channel book compiler, CLI/MCP automation, and shared Craft Design System.
+- [Home (Suite Overview)](https://reallyfastsoftware.com/): Product overview, benchmarks, and links for ReallyFastPDF and Really Fast Layout.
+- [How It Works (Technical Architecture)](https://reallyfastsoftware.com/how-it-works/): Pure-Blood native compilation, 120 Hz Metal compositing, 22-package PDF stack, ICC CMYK prepress pipeline, 6-channel book compiler, CLI/MCP automation, and shared Craft Design System.
 - [Complete Documentation (Markdown)](https://reallyfastsoftware.com/llms-full.txt): Single-fetch full technical & product reference for AI agents.
 
 ## Products
 
-- [ReallyFastPDF](https://reallyfastpdf.com/): Instant PDF viewer & editor for massive illustrated books (macOS, Windows, iOS, Android, Chrome) — live multi-PDF folder search, Smart Copy, forms, markup, signatures, OCR, and atomic saves.
+- [ReallyFastPDF (v0.5.28)](https://reallyfastsoftware.com/pdf/): Instant PDF viewer, editor & SDK (macOS, Windows, iOS, Android, Chrome, ~3 MB Wasm) — 147 pp/s render, 0.10 ms full-book search, Smart Copy, forms, OCR, AES-256 R=6 encryption, true redaction, and 15-tool `rfp` MCP server. ([Privacy](https://reallyfastsoftware.com/pdf/privacy/), [Support](https://reallyfastsoftware.com/pdf/support/))
 - [Really Fast Layout (macOS Beta v1.0.0-beta.3)](https://reallyfastsoftware.com/layout/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
 
 ## Machine-Readable Feeds
 
+- [ReallyFastPDF macOS Feed (JSON)](https://raw.githubusercontent.com/seconds-0/reallyfastpdf-releases/main/mac-v2-latest.json): Current version, DMG/ZIP URLs, and SHA-256 checksums.
 - [Really Fast Layout Beta Metadata JSON](https://reallyfastsoftware.com/layout/latest.json): Current version, integer build number, R2 DMG/ZIP URLs, and SHA-256 checksums.
 - [Really Fast Software on GitHub](https://github.com/really-fast-software): Official GitHub organization.
 - [ReallyFastPDF Releases](https://github.com/seconds-0/reallyfastpdf-releases): GitHub release archive.

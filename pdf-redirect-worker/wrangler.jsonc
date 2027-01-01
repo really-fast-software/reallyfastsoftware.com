@@ -1,0 +1,11 @@
+{
+  "name": "reallyfastpdf-app-forward",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-30",
+  "routes": [
+    { "pattern": "reallyfastpdf.com", "custom_domain": true },
+    { "pattern": "www.reallyfastpdf.com", "custom_domain": true },
+    { "pattern": "reallyfastpdf.app", "custom_domain": true },
+    { "pattern": "www.reallyfastpdf.app", "custom_domain": true }
+  ]
+}

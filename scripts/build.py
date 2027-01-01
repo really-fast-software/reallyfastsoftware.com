@@ -104,6 +104,8 @@ def main() -> None:
         shutil.rmtree(OUT)
     (OUT / "how-it-works").mkdir(parents=True)
     (OUT / "layout").mkdir(parents=True)
+    (OUT / "pdf" / "privacy").mkdir(parents=True)
+    (OUT / "pdf" / "support").mkdir(parents=True)
 
     tokens_css = (ROOT / "tokens.css").read_text(encoding="utf-8")
     styles_css = (ROOT / "styles.css").read_text(encoding="utf-8")
@@ -120,7 +122,14 @@ def main() -> None:
     shutil.copytree(ROOT / "assets", OUT / "assets")
     asset_versions = build_asset_versions(ROOT / "assets")
 
-    for rel in ("index.html", "how-it-works/index.html", "layout/index.html"):
+    for rel in (
+        "index.html",
+        "how-it-works/index.html",
+        "layout/index.html",
+        "pdf/index.html",
+        "pdf/privacy/index.html",
+        "pdf/support/index.html",
+    ):
         raw = (ROOT / rel).read_text(encoding="utf-8")
         built = transform_html(raw, inlined_css, favicon_uri, js_filename, asset_versions)
         (OUT / rel).write_text(built, encoding="utf-8")
@@ -129,6 +138,7 @@ def main() -> None:
         shutil.copy2(ROOT / name, OUT / name)
     for name in ("latest.json", "install.sh"):
         shutil.copy2(ROOT / "layout" / name, OUT / "layout" / name)
+    shutil.copy2(ROOT / "pdf" / "install.sh", OUT / "pdf" / "install.sh")
 
     css_kb = len(inlined_css.encode("utf-8")) / 1024
     print(f"staged public/: inline CSS={css_kb:.1f} KiB, js=/{js_filename}, hashed assets={len(asset_versions)}")

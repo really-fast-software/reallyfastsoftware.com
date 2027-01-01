@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    (function () {
+      var v = ["dark", "light", "sepia", "night"];
+      var q = new URLSearchParams(location.search).get("theme");
+      var s = null;
+      try { s = localStorage.getItem("rfs-theme"); } catch (_) {}
+      var t = v.indexOf(q) !== -1 ? q : (v.indexOf(s) !== -1 ? s : "dark");
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <title>Privacy Policy — ReallyFastPDF</title>
+  <meta name="description" content="ReallyFastPDF processes your PDFs 100% locally on your device. No accounts, no cloud uploads, no ads, and no tracking SDKs.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="canonical" href="https://reallyfastsoftware.com/pdf/privacy/">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="/" aria-label="Really Fast Software home">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="m1"></span><span class="m2"></span>
+          <span class="m3"></span><span class="m4"></span>
+        </span>
+        <span>Really Fast Software</span>
+      </a>
+      <nav class="nav-primary" aria-label="Primary navigation">
+        <a class="nav-link" href="/">Suite</a>
+        <a class="nav-link" href="/pdf/" aria-current="page">PDF</a>
+        <a class="nav-link" href="/layout/">Layout</a>
+        <a class="nav-link" href="/how-it-works/">How It Works</a>
+      </nav>
+      <div class="topbar-right">
+        <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+          <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+          <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+          <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+          <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+        </div>
+        <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="/">Suite</a>
+      <a href="/pdf/">ReallyFastPDF</a>
+      <a href="/layout/">Really Fast Layout</a>
+      <a href="/how-it-works/">How It Works</a>
+      <a href="/pdf/support/">Support</a>
+    </nav>
+    <div class="mobile-menu-themes">
+      <span class="mobile-menu-label">Craft Viewing Booth</span>
+      <div class="theme-seg" role="group" aria-label="Viewing booth mode">
+        <button class="theme-btn" type="button" data-set-theme="dark" aria-pressed="true">Dark</button>
+        <button class="theme-btn" type="button" data-set-theme="light" aria-pressed="false">Light</button>
+        <button class="theme-btn" type="button" data-set-theme="sepia" aria-pressed="false">Sepia</button>
+        <button class="theme-btn" type="button" data-set-theme="night" aria-pressed="false">Night</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="hero" style="padding-bottom: clamp(24px, 3vw, 36px);">
+      <div class="container" style="max-width: 820px;">
+        <div class="meta-strip">
+          <div class="meta-strip-group"><a class="inline-link" href="/pdf/">← ReallyFastPDF</a></div>
+          <div class="meta-strip-group"><span>Privacy Policy</span></div>
+        </div>
+        <h1 class="hero-display hero-display--compact">Privacy Policy</h1>
+        <p class="hero-lead" style="margin-top:16px;">ReallyFastPDF processes your PDFs 100% locally on your device. No accounts, no cloud uploads, no ads, and no tracking SDKs.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: clamp(28px, 4vw, 44px);">
+      <div class="container" style="max-width: 820px;">
+        <div class="dl-card" style="padding: clamp(22px, 3vw, 34px); margin-bottom:0;">
+          <h2 style="margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;">Documents stay on your device</h2>
+          <p style="margin:0 0 22px;color:var(--rf-ink2);">Every PDF you open, read, search, annotate, fill, sign, or export in ReallyFastPDF (macOS, iOS, iPadOS, Windows, Android, and the Chrome extension) is processed exclusively on your own machine. Your files, text, bookmarks, form entries, and saved signatures are never uploaded to our servers.</p>
+
+          <h2 style="margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;">Chrome extension permissions</h2>
+          <p style="margin:0 0 22px;color:var(--rf-ink2);">The ReallyFastPDF Chrome extension uses browser storage solely for your local preferences (theme, zoom, per-site bypass list, and custom highlight colors). It uses <span class="mono">nativeMessaging</span> only when you choose to hand off a PDF to the optional ReallyFastPDF macOS desktop app installed on your own Mac, and <span class="mono">declarativeNetRequestWithHostAccess</span> solely to let Chrome display PDFs reliably or fall back to Chrome’s built-in viewer.</p>
+
+          <h2 style="margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;">Optional user-initiated feedback</h2>
+          <p style="margin:0 0 22px;color:var(--rf-ink2);">If you explicitly open the in-app Send Feedback dialog and submit a bug report or feature request, ReallyFastPDF sends only the description you type, basic app diagnostics (app version, OS/viewport, theme), and—only if you opt in—a screenshot of the current page so we can diagnose the issue and reply to you in-app.</p>
+
+          <h2 style="margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;">Data sharing &amp; retention</h2>
+          <p style="margin:0 0 22px;color:var(--rf-ink2);">We do not sell, rent, or share personal data with third parties, advertisers, or data brokers. ReallyFastPDF for iOS and iPadOS collects no analytics or personal data whatsoever.</p>
+
+          <h2 style="margin:0 0 8px;font-size:18px;letter-spacing:-0.02em;">Contact</h2>
+          <p style="margin:0;color:var(--rf-ink2);">Questions about privacy? Open an issue at <a class="inline-link" href="https://github.com/seconds-0/reallyfastpdf/issues" rel="noopener">github.com/seconds-0/reallyfastpdf</a> or email <a class="inline-link" href="mailto:support@reallyfastpdf.com">support@reallyfastpdf.com</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span class="brand-mark" aria-hidden="true" style="width:14px;height:14px;"><span class="m1"></span><span class="m2"></span><span class="m3"></span><span class="m4"></span></span>
+        <span>ReallyFastPDF · Really Fast Software</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Suite</a>
+        <a href="/pdf/">ReallyFastPDF</a>
+        <a href="/pdf/support/">Support</a>
+        <a href="/layout/">Really Fast Layout</a>
+        <a href="/how-it-works/">How It Works</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="speculationrules">
+  {
+    "prerender": [{
+      "source": "list",
+      "urls": ["/", "/pdf/", "/layout/", "/how-it-works/"],
+      "eagerness": "moderate"
+    }]
+  }
+  </script>
+  <script src="/site.js" defer></script>
+</body>
+</html>
