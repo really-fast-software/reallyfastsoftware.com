@@ -46,8 +46,8 @@ The flagship suite consists of two applications:
 
 - **Download Page:** https://reallyfastsoftware.com/layout/
 - **Release Metadata JSON:** https://reallyfastsoftware.com/layout/latest.json
-- **Latest macOS Beta:** `v1.0.0-beta.3` (Build 3, Apple Silicon M1–M4, macOS 15 Sequoia+)
-- **DMG Download:** https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.dmg
+- **Latest macOS Beta:** `v1.0.0-beta.4` (Build 4, Apple Silicon M1–M4, macOS 15 Sequoia+)
+- **DMG Download:** https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.4/ReallyFastLayout-1.0.0-beta.4-mac-arm64.dmg
 - **One-Line Terminal Install (macOS arm64):**
   ```sh
   curl -fsSL https://reallyfastsoftware.com/layout/install.sh | sh
@@ -56,7 +56,7 @@ The flagship suite consists of two applications:
 ### Key Capabilities
 - **Direct WYSIWYG Canvas Editing:** Hover highlight + I-beam cursor, double-click any heading, paragraph, table cell, stat-block field, or cover slot to edit inline with floating formatting controls (Bold `Cmd+B`, Italic `Cmd+I`, Code, H1–H3, Break, Callout, Bullet), live 120 Hz reflow, and full multi-file `Cmd+Z` undo.
 - **Direct Art & Layout Manipulation:** 8-handle Cyan art resize & drag with live unit readout, text wrap modes (Box, Alpha Contour, None), draggable margin guides, red `+` overset ports, and right-click context menus across all surfaces.
-- **Custom Typefaces:** In-UI Typeface Picker and multi-file `.ttf`/`.otf` font upload for Body, Heading, and Code slots.
+- **Custom Typefaces:** In-UI Typeface Picker and multi-file `.ttf` font upload for Body, Heading, and Code slots.
 - **Live Prepress Proofing:** Real ICC CMYK soft-proofing (SWOP2006 / FOGRA39), Out-of-Gamut alert, 300-DPI Total Ink Coverage (TAC) heat map, C·M·Y·K separation plates, and automatic Ultrawide & Dual-Monitor proofing.
 - **Dynamic Paperback Cover Wrap:** Single-source Back · Spine · Front cover wrap automatically sized to exact interior page count and paper stock, with direct slot editing and spine-text eligibility rules.
 - **Native macOS Craft:** Full native menu bar (`ReallyFastLayout`, `File`, `Edit`, `View`, `Window`), live in-app `Check for Updates…`, `Settings… (Cmd+,)` with Contextual Inspector / Classic Tabs / Quick Tool Rail / Print Units (`in`/`mm`/`pt`), silky 120 Hz fullscreen reveal, and a `Books` switcher popover.

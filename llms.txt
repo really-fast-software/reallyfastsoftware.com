@@ -11,7 +11,7 @@
 ## Products
 
 - [ReallyFastPDF (v0.5.28)](https://reallyfastsoftware.com/pdf/): Instant PDF viewer, editor & SDK (macOS, Windows, iOS, Android, Chrome, ~3 MB Wasm) — 147 pp/s render, 0.10 ms full-book search, Smart Copy, forms, OCR, AES-256 R=6 encryption, true redaction, and 15-tool `rfp` MCP server. ([Privacy](https://reallyfastsoftware.com/pdf/privacy/), [Support](https://reallyfastsoftware.com/pdf/support/))
-- [Really Fast Layout (macOS Beta v1.0.0-beta.3)](https://reallyfastsoftware.com/layout/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
+- [Really Fast Layout (macOS Beta v1.0.0-beta.4)](https://reallyfastsoftware.com/layout/): Direct-manipulation WYSIWYG book & TTRPG layout studio (Apple Silicon macOS 15+) backed by plain Markdown, with live CMYK soft-proofing, dynamic cover wraps, custom typeface uploads, CLI + MCP server, and 6-channel export.
 
 ## Machine-Readable Feeds
 

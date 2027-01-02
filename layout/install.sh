@@ -1,9 +1,9 @@
 #!/usr/bin/env sh
 set -eu
 
-VERSION="1.0.0-beta.3"
-ZIP_URL="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.3/ReallyFastLayout-1.0.0-beta.3-mac-arm64.zip"
-ZIP_SHA="a852cf4fe1c738131b18e434ab99ff99fef89530e054f9f7f93dd4b02cce5135"
+VERSION="1.0.0-beta.4"
+ZIP_URL="https://downloads.reallyfastsoftware.com/layout/v1.0.0-beta.4/ReallyFastLayout-1.0.0-beta.4-mac-arm64.zip"
+ZIP_SHA="39f574db35ffc66cade84189817dc42fe8f198396fc8d67550c38f7fd0a3620e"
 
 if [ "$(uname -s)" != "Darwin" ] || [ "$(uname -m)" != "arm64" ]; then
   echo "Really Fast Layout beta currently requires an Apple Silicon Mac (M1/M2/M3/M4) on macOS 15+." >&2
@@ -13,7 +13,7 @@ fi
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/rfl-install.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
 
-echo "Downloading Really Fast Layout ${VERSION} (38.5 MB)..."
+echo "Downloading Really Fast Layout ${VERSION} (40.4 MB)..."
 curl -fsSL "$ZIP_URL" -o "$TMP/ReallyFastLayout.zip"
 
 ACTUAL_SHA=$(shasum -a 256 "$TMP/ReallyFastLayout.zip" | awk '{print $1}')
